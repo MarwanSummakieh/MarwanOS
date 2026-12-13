@@ -1,7 +1,7 @@
 # PC1 boot identity
 
 The boot screen uses the first-party PC1 identity from
-[`MarwanSummakieh/PC1`](https://github.com/MarwanSummakieh/PC1): the measured
+[`MarwanSummakieh/pc1-windows`](https://github.com/MarwanSummakieh/pc1-windows): the measured
 PC1 wordmark geometry from `console/shell/src/surfaces/boot.js` and the original
 MarwanOS tag from `console/shell/vendor/marwanos/MarwanOS.svg`.
 

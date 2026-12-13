@@ -2,9 +2,10 @@
 
 PC1 is a console experience on PC hardware: boot into a custom Linux shell,
 install and play games, browse the web, and manage files using **only a
-controller**. MarwanOS is the operating-system image and Godot shell in this
-repository. The product aims for the continuity of a PS5 experience; it is not
-affiliated with Sony.
+controller**. MarwanOS is the operating-system image that delivers it: a
+Fedora / Universal Blue bootc image with a Godot shell, a gamescope session,
+Steam, and managed Wine/Proton for Windows applications. The product aims for
+the continuity of a PS5 experience; it is not affiliated with Sony.
 
 ## Product requirements
 
@@ -27,10 +28,6 @@ affiliated with Sony.
 See the [current roadmap](docs/roadmap.md) for priorities, dependencies and
 Tekken 8's pending metadata acceptance; installation and library registration
 completed on 2026-10-06.
-
-Development is organized through the [PC1 GitHub Project](https://github.com/users/MarwanSummakieh/projects/3)
-and [six repositories](docs/repositories.md), with pinned component copies in
-this OS integration repository.
 
 ## Current implementation
 
@@ -69,10 +66,36 @@ not undo those files.
 |---|---|
 | [os/Containerfile](os/Containerfile) | OS packages, pinned build inputs, shell export and image assertions |
 | [os/files/](os/files/) | Helpers, systemd units, boot configuration and image-owned resources |
+| [os/installer/](os/installer/) | Controller-driven installer media: input, keyboard and theme |
 | [shell/](shell/) | Godot project and controller UI |
+| [mowser/](mowser/) | The CEF (Chromium) GDExtension behind the shell's browser |
 | [scripts/](scripts/) | Build, installer media, development and verification tooling |
+| [pc1-components.json](pc1-components.json) | Pinned commits and file ownership for the component repositories |
 | [docs/dev-setup.md](docs/dev-setup.md) | Existing build-host and hardware development setup |
 | [docs/adr/](docs/adr/) | Historical architectural decisions; newer product requirements can supersede their scope |
+
+## Repositories
+
+Development is organized through the
+[PC1 GitHub Project](https://github.com/users/MarwanSummakieh/projects/3).
+This repository is the OS integration repository; the components are developed
+in their own repositories and copied here at pinned commits
+(see [docs/repositories.md](docs/repositories.md)).
+
+| Repository | Owns |
+|---|---|
+| [pc1-shell](https://github.com/MarwanSummakieh/pc1-shell) | Godot shell, embedded Chromium (Mowser), Files and keyboard |
+| [pc1-installers](https://github.com/MarwanSummakieh/pc1-installers) | Windows/Proton installation worker, setup bridge and recipes |
+| [pc1-controllers](https://github.com/MarwanSummakieh/pc1-controllers) | Linux input broker and application-controller routing |
+| [pc1-services](https://github.com/MarwanSummakieh/pc1-services) | Audio manager and notification inbox |
+| [pc1-fdm](https://github.com/MarwanSummakieh/pc1-fdm) | Controller-friendly FDM Classic download manager (GPLv3) |
+
+```bash
+# Check that the integrated copies match the pinned component commits:
+python3 scripts/components.py --verify
+```
+
+The earlier Windows-based attempt is [pc1-windows](https://github.com/MarwanSummakieh/pc1-windows).
 
 ## Development
 
@@ -98,6 +121,16 @@ See [shell/README.md](shell/README.md) for shell structure and verification.
 Image publication and USB flashing are separate operations; inspect the relevant
 script and target before using them.
 
+## Image and updates
+
+The `build` workflow (`.github/workflows/build.yml`) runs the regression suites,
+builds `os/Containerfile` and pushes `ghcr.io/marwansummakieh/marwanos:latest`
+plus a `0.0.<timestamp>` tag. An installed system tracks that image; on the
+target, `bootc upgrade && systemctl reboot` moves to the new build.
+`scripts/make-installer.sh` turns the image into installable media with
+bootc-image-builder. The `checks` workflow verifies the pinned component copies
+and runs the test suites on every push and pull request.
+
 ## Documentation status
 
 This README and the [current roadmap](docs/roadmap.md) describe the current product
@@ -106,3 +139,9 @@ client contract, and handoff notes record earlier iterations, including removed
 features. In particular, “a console has no browser” and removing Steam entirely
 are not the current requirements. Proposed shell replacement or Steam removal
 documents are not implementation instructions for this milestone.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Bundled third-party assets keep their own licenses
+(for example the Inter font in `os/branding/fonts/` and the Phosphor icons in
+`shell/assets/phosphor/`).

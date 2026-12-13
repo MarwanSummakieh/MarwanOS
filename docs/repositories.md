@@ -13,7 +13,7 @@ issues; each repository remains owned by `MarwanSummakieh`.
 | [pc1-services](https://github.com/MarwanSummakieh/pc1-services) | Audio, notifications, their session services, D-Bus registration and backend tests |
 | [pc1-fdm](https://github.com/MarwanSummakieh/pc1-fdm) | GPLv3 FDM Classic fork, controller download manager, torrent/input fixtures and deployment tooling |
 
-The existing [PC1 Windows shell](https://github.com/MarwanSummakieh/PC1) remains
+The existing [PC1 Windows shell](https://github.com/MarwanSummakieh/pc1-windows) remains
 intact as the earlier Windows implementation. The Linux integration repository
 keeps its name and Git history, so existing image references and bench scripts
 continue to resolve.
