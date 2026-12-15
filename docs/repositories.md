@@ -6,7 +6,7 @@ issues; each repository remains owned by `MarwanSummakieh`.
 
 | Repository | Ownership |
 | --- | --- |
-| [MarwanOS](https://github.com/MarwanSummakieh/MarwanOS) | OS image, boot/session, installer media, system integration and product roadmap |
+| [MarwanOS](https://github.com/MarwanSummakieh/MarwanOS) | Boot/session files, system integration, pinned component copies and product roadmap |
 | [pc1-shell](https://github.com/MarwanSummakieh/pc1-shell) | Godot shell, embedded Chromium/Mowser, Files, keyboard, controller UI and presentation tests |
 | [pc1-installers](https://github.com/MarwanSummakieh/pc1-installers) | Windows/Proton installation worker, native setup bridge, recipes, launch helper and backend tests |
 | [pc1-controllers](https://github.com/MarwanSummakieh/pc1-controllers) | Linux input broker, application-controller routing, kernel fixtures and controller backend tests |
@@ -15,15 +15,14 @@ issues; each repository remains owned by `MarwanSummakieh`.
 
 The existing [PC1 Windows shell](https://github.com/MarwanSummakieh/pc1-windows) remains
 intact as the earlier Windows implementation. The Linux integration repository
-keeps its name and Git history, so existing image references and bench scripts
-continue to resolve.
+keeps its name and Git history.
 
 ## Integration model
 
 Component repositories are the development sources. MarwanOS carries pinned
 integration copies at its existing build paths, rather than fetching mutable
-branches during image builds. This preserves the current Containerfile, shell
-scripts and offline build context while the sources are maintained separately.
+branches during a build. The copies stay usable offline while the sources are
+maintained separately.
 
 `pc1-components.json` records each component's Git URL, exact commit and Git blob
 IDs for every exported file. Component README/CI/build metadata and FDM's upstream

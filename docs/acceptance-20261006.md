@@ -96,11 +96,11 @@ The published candidate was staged and booted after the user approved the reboot
 The staged root's build-info, shell/browser library, controller, Windows/download,
 audio, metadata, achievements, Bluetooth, notification and appscan payloads exist.
 All five image-owned user service units/default-wants links are present. The
-[retirement helper](../scripts/retire-pc1-bench.sh) passed its actual target preview
+[retirement helper](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/retire-pc1-bench.sh) passed its actual target preview
 without changing anything. It defaults to read-only; `--apply ac66747` backs up
 and disables bench startup configuration while retaining current running services.
 Use only immediately before the approved candidate reboot. The
-[restore helper](../scripts/restore-pc1-bench.sh) restores those recorded overrides
+[restore helper](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/restore-pc1-bench.sh) restores those recorded overrides
 before an approved rollback if needed. The candidate reboot completed at approximately
 19:34 UTC. An additional old notification override under `/etc/systemd/user` was
 backed up to `candidate-boot-backup-ac66747/etc-user` and retired; the worker then
@@ -491,7 +491,7 @@ for those mounts instead of assuming the visible `/usr/lib` file changed.
 
 ## Read-only release gate
 
-Run [accept-pc1-image.sh](../scripts/accept-pc1-image.sh) on the target as root, or
+Run [accept-pc1-image.sh](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/accept-pc1-image.sh) on the target as root, or
 from a Linux shell with `--host root@192.168.50.206`. Supply the actual published
 digest and baked source commit:
 

@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install hidden-display and app-icon test dependencies
-        run: sudo apt-get update && sudo apt-get install -y aria2 xvfb python3-pefile python3-pil python3-dbus python3-gi dbus-daemon squashfs-tools gcc g++
+        run: sudo apt-get update && sudo apt-get install -y aria2 xvfb python3-pefile python3-pil python3-dbus python3-gi dbus-daemon gcc g++
       - name: Exercise installation and process lifecycle
         run: /usr/bin/python3 -m unittest discover -s tests -v
   controller-shell:
@@ -32,4 +32,12 @@ jobs:
       - name: Install editor runtime dependencies
         run: sudo apt-get update && sudo apt-get install -y curl unzip libfontconfig1 libxkbcommon0 libgl1 libasound2t64 xvfb xdotool x11-utils dbus-x11 at-spi2-core gir1.2-atspi-2.0 gir1.2-gtk-3.0 python3-gi python3-dbus python3-xlib
       - name: Exercise controller, files, keyboard and app lifecycle
-        run: bash scripts/check-shell.sh
+        run: |
+          set -euo pipefail
+          source config/godot.env
+          name="Godot_v${GODOT_VERSION}-${GODOT_RELEASE}_linux.x86_64"
+          curl --fail --location --retry 3 -o /tmp/editor.zip \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-${GODOT_RELEASE}/${name}.zip"
+          printf '%s  %s\n' "$GODOT_EDITOR_SHA512" /tmp/editor.zip | sha512sum -c -
+          unzip -q /tmp/editor.zip -d /tmp/pc1-editor
+          GODOT_BIN="/tmp/pc1-editor/${name}" bash scripts/check-shell.sh

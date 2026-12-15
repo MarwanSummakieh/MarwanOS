@@ -96,7 +96,7 @@ Deployment, in the order it actually happened:
 - [x] Hyper-V target VM created and booted — **it failed**, dropping into dracut emergency mode
 - [x] Root cause found: our initramfs regen silently dropped the `ostree` dracut module, so nothing could assemble `/sysroot`. Fixed with `--add ostree` plus a build-time assertion. Verified: `ostree` present, 7 hits, matching the base exactly
 - [x] **The target boots and the system is healthy.** Verified from its own journal: SELinux policy loaded, **zero failed units**, no enforcing AVC denials, sshd listening, DHCP lease acquired
-- [x] SSH "Permission denied" turned out to be entirely client-side — a passphrase-protected key plus `BatchMode=yes`. Nothing was ever wrong with the target. See the troubleshooting entry in [dev-setup.md](dev-setup.md) before ever debugging this again
+- [x] SSH "Permission denied" turned out to be entirely client-side — a passphrase-protected key plus `BatchMode=yes`. Nothing was ever wrong with the target. See the troubleshooting entry in [dev-setup.md](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/docs/dev-setup.md) before ever debugging this again
 - [x] **SSH into the target works.** Dedicated `marwanos-dev` key, loaded via `ssh-agent`
 - [x] **Kernel args verified end-to-end on the running target.** `/proc/cmdline` carries all four: `nvidia-drm.modeset=1 nvidia_drm.fbdev=1 rd.driver.blacklist=nouveau modprobe.blacklist=nouveau` — baked in the image, never set by hand. M0's karg mechanism is proven
 - [x] Target state confirmed: `systemctl is-system-running` = **running**, zero failed units, SELinux **Enforcing**, root on **xfs** per our `root-fs-type`, persistent journal live (12.1 MB)
@@ -223,7 +223,7 @@ Resolved 2026-08-02:
 3. ~~GHCR account/repo name~~ → **`ghcr.io/marwansummakieh/marwanos`**. Lowercase namespace; the GitHub account itself is `MarwanSummakieh`.
 
 All three are answered. The only thing still gating the first push is a
-`write:packages` token, which is yours to create — see [dev-setup.md](dev-setup.md).
+`write:packages` token, which is yours to create — see [dev-setup.md](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/docs/dev-setup.md).
 
 ## Phase 1 hooks
 

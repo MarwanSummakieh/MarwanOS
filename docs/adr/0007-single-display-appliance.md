@@ -304,7 +304,7 @@ afterwards, on its own stick.
 1. **What is the internal connector actually called on this chassis?** `eDP-1` is a
    guess until read off the target. The discovery command, and the three checks that
    confirm the karg took (`/proc/cmdline`, `dmesg | grep -i forcing`, and the
-   connector's sysfs `status`), are in [dev-setup.md](../dev-setup.md).
+   connector's sysfs `status`), are in [dev-setup.md](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/docs/dev-setup.md).
 2. **Which compositor ran on 2026-08-05?** Still unread. The geometry is a cage
    signature — gamescope holds a single connector and CRTC and has no output-layout
    concept, while cage maximises its view to the bounding box of every output — and
