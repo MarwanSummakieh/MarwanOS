@@ -1,5 +1,34 @@
 # The tearing: reproduced, recovered, and cornered to the link-after-training
 
+## 2026-12-15: the backwards pin is gone
+
+This note is newer than the status below and does not change its findings.
+
+The base and driver images this file refers to (kernel 7.1.5 with NVIDIA
+610.43.03, pinned backwards on purpose) no longer exist upstream. Both digests
+answer "manifest unknown" on ghcr.io, so the image stopped building; the last
+two pushes to `main` failed at the first `FROM`.
+
+`scripts/bump-base.sh --write` moved `os/Containerfile` to the only Fedora 43
+pair still published: `base-main:43` and `akmods-nvidia-open:main-43` from
+2026-10-02, kernel 7.2.8-100.fc43 with NVIDIA 615.71.09. The kernel module in
+the driver image is built for that exact kernel.
+
+Not yet done on hardware with this pair:
+
+- Game performance. The 610.57.04 / 7.1.8 pair collapsed it, and it was never
+  established whether the driver or the kernel was responsible. 615.71.09 on
+  7.2.8 is a third, unmeasured combination.
+- The tearing after a fresh link training, and whether the link scrub still
+  hides it.
+- A plain boot to the shell.
+
+Build it as a candidate tag, stage it with `bootc switch`, and keep
+`bootc rollback` in reach. Do not promote it to `latest` on the strength of a
+green build: a base bump breaks boot, not build.
+
+---
+
 **Status (2026-08-12, small hours — supersedes everything below, including
 every previous status header). THE CAUSAL LOOP IS CLOSED AND REPRODUCIBLE:**
 
