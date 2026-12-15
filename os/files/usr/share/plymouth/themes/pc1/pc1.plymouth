@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=PC1
+Description=PC1 wordmark, held until the shell takes the display
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pc1
+ScriptFile=/usr/share/plymouth/themes/pc1/pc1.script

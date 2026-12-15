@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 
-SCANNER = Path(__file__).resolve().parents[1] / "os/files/usr/lib/marwanos/appscan"
+SCANNER = Path(__file__).resolve().parents[1] / "os/files/usr/lib/pc1/appscan"
 SOURCE = SCANNER.read_text(encoding="utf-8")
 GIT_BASH = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git/bin/bash.exe"
 BASH = str(GIT_BASH) if os.name == "nt" and GIT_BASH.is_file() else shutil.which("bash")
@@ -104,7 +104,7 @@ class AppscanIconsTests(unittest.TestCase):
         self.assertEqual(self.run_function("steam_icon", "1030300"), shell_path(icon))
 
     def test_steam_manifest_replaces_only_its_matching_desktop_shortcut(self):
-        canonical = 'steam.1030300\tHollow Knight: Silksong\t\t\t/usr/lib/marwanos/steamctl launch 1030300\tinstalled'
+        canonical = 'steam.1030300\tHollow Knight: Silksong\t\t\t/usr/lib/pc1/steamctl launch 1030300\tinstalled'
         shortcut = 'Hollow Knight Silksong\tHollow Knight: Silksong\tPlay this game on Steam\t/icon.png\t/usr/bin/steam steam://rungameid/1030300\tinstalled'
         other = shortcut.replace('1030300', '367520')
         rows = '\n'.join((shortcut, canonical, other))
@@ -116,7 +116,7 @@ class AppscanIconsTests(unittest.TestCase):
                                           before='exec <<< ' + shlex.quote(shortcut)).strip(), shortcut)
 
     def test_flatpak_shortcuts_merge_but_unrelated_uri_arguments_do_not(self):
-        canonical = 'steam.570\tExample\t\t\t/usr/lib/marwanos/steamctl launch 570\tinstalled'
+        canonical = 'steam.570\tExample\t\t\t/usr/lib/pc1/steamctl launch 570\tinstalled'
         shortcut = 'shortcut\tExample\t\t\t/usr/bin/flatpak run com.valvesoftware.Steam steam://rungameid/570\tinstalled'
         unrelated = shortcut.replace('/usr/bin/flatpak run com.valvesoftware.Steam', '/usr/bin/echo')
         output = self.run_function('deduplicate_steam_shortcuts', canonical,
@@ -127,7 +127,7 @@ class AppscanIconsTests(unittest.TestCase):
         desktop = self.root / 'steam.desktop'
         desktop.write_text('[Desktop Entry]\nType=Application\nExec=steam %U\n')
         self.assertEqual(self.run_function('exec_line', shell_path(desktop), dependencies=('desktop_get',)),
-                         '/usr/lib/marwanos/steamctl signin')
+                         '/usr/lib/pc1/steamctl signin')
         game = self.root / 'Hollow Knight Silksong.desktop'
         game.write_text('[Desktop Entry]\nExec=steam steam://rungameid/1030300\n')
         output = self.run_function('exec_line', shell_path(game), dependencies=('desktop_get',))
@@ -154,7 +154,7 @@ class AppscanIconsTests(unittest.TestCase):
         self.assertEqual(fields[0], "win.game-literal-title")
         self.assertEqual(fields[3], shell_path(cached_icon))
         self.assertEqual(self.helper_arguments.read_bytes().decode().split("\0")[:-1], [
-            "-u", "player", "--", "/usr/lib/marwanos/windows/manager.py", "icon",
+            "-u", "player", "--", "/usr/lib/pc1/windows/manager.py", "icon",
             "legacy-game-literal-title", shell_path(executable),
         ])
 

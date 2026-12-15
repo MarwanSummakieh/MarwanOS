@@ -1,4 +1,4 @@
-# ADR 0014 — The Fedora base is gone; MarwanOS is built with Yocto
+# ADR 0014 — The Fedora base is gone; PC1 is built with Yocto
 
 **Status:** Accepted
 **Date:** 2026-12-15
@@ -7,8 +7,8 @@ and the bootc build, update and installer mechanics described in ADRs 0003 to 00
 
 ## Decision
 
-MarwanOS no longer derives from Fedora or Universal Blue. The image on PC1 is
-MarwanOS's own Yocto (OpenEmbedded) build: its own kernel, systemd-boot, and
+PC1 no longer derives from Fedora or Universal Blue. Its image is its own
+Yocto (OpenEmbedded) build: its own kernel, systemd-boot, and
 signed update bundles read from a USB drive. The Fedora bootc build is removed
 from this repository instead of being ported to a newer Fedora release.
 

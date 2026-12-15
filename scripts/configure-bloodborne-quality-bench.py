@@ -14,7 +14,7 @@ import struct
 import urllib.request
 import xml.etree.ElementTree as ET
 
-ROOT = Path('/var/home/player/.local/share/marwanos/bloodborne')
+ROOT = Path('/var/home/player/.local/share/pc1/bloodborne')
 REVISION = '5f832e266a9c091b8303f8f1fcf1d4633e57539f'
 URL = f'https://raw.githubusercontent.com/shadps4-emu/ps4_cheats/{REVISION}/PATCHES/Bloodborne.xml'
 SHA256 = 'c48a4173ca9c1a2c8c3a120b334dbc05898eb05e219a6f7b3cbe576036f210a2'

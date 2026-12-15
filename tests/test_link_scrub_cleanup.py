@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "os/files/usr/lib/marwanos/display/link-scrub"
+SCRIPT = Path(__file__).resolve().parents[1] / "os/files/usr/lib/pc1/display/link-scrub"
 
 # Model the measured tty lifecycle: greetd owns tty1 as player/0600 once back.
 # Plain quit reopens that tty through the detailed theme; retained quit exits
@@ -59,7 +59,7 @@ class LinkScrubCleanupTests(unittest.TestCase):
                                          "tty_owner": "player", "deactivated": False,
                                          "denied_reopen": False, "fail_cleanup": fail_cleanup,
                                          "calls": []}))
-            source = SCRIPT.read_text().replace("/run/marwanos", str(root / "runtime"))
+            source = SCRIPT.read_text().replace("/run/pc1", str(root / "runtime"))
             if old_cleanup:
                 source = source.replace("plymouth quit --retain-splash", "plymouth quit")
             script = root / "link-scrub"

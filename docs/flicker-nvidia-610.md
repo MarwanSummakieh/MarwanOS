@@ -64,12 +64,12 @@ boot re-rolls the link. The manual cycle healed it a **third** time, on demand,
 from an SSH shell. That is the mechanism's n=3 and it is the strongest claim in
 this file.
 
-It now ships as `marwanos-link-scrub.service`, triggered by
-`marwanos-link-scrub.path` on the **session's own ready flag** — the same
-`/run/user/1000/marwanos/plymouth-quit` the splash handoff uses, because the
+It now ships as `pc1-link-scrub.service`, triggered by
+`pc1-link-scrub.path` on the **session's own ready flag** — the same
+`/run/user/1000/pc1/plymouth-quit` the splash handoff uses, because the
 one thing that flag means is "gamescope has provably taken the display and
 programmed a mode", which is the precondition the healing order needs. The
-script is `/usr/lib/marwanos/display/link-scrub`. Measured on the bench: it
+script is `/usr/lib/pc1/display/link-scrub`. Measured on the bench: it
 fires at **t≈10s**, the whole cycle costs **~9s**, and the session comes back
 at the same mode.
 
@@ -99,7 +99,7 @@ it* is proven only to run safely.
 caught it by watching. Quit takes the splash off the screen and leaves the VT
 underneath visible: "the linux start text showed up", between the splash and
 the shell, on a boot that is supposed to go splash → shell. That is precisely
-the regression `marwanos-plymouth-hold.service` was written to prevent, put
+the regression `pc1-plymouth-hold.service` was written to prevent, put
 back halfway through the boot by the scrub. The cycle now ends with
 `plymouth deactivate` — which releases DRM master, the only thing the cycle
 needs from plymouth's exit, while the splash's last frame stays in the
@@ -108,14 +108,14 @@ is provably back. Confirmed gone by the same instrument that found it.
 
 Two independent once-per-boot guards exist because the service restarts the
 session that touches its own trigger: `RemainAfterExit=yes` for the success
-case and a `/run/marwanos/link-scrub.done` stamp written before anything else
+case and a `/run/pc1/link-scrub.done` stamp written before anything else
 for the failure case. A failed oneshot goes inactive, and an inactive triggered
 unit with a satisfied path condition fires again — which on an appliance with
 no console is a boot that splashes forever. `greetd` is restored from an EXIT
 trap on every path out, including signals, because the failure this script can
 cause is a machine with no session and no keyboard.
 
-**The off switch is `/var/marwanos/no-link-scrub`.** A workaround for a fault
+**The off switch is `/var/pc1/no-link-scrub`.** A workaround for a fault
 nobody understands must be removable without a build. `/var` and not `/etc`,
 because bootc three-way merges `/etc` and a switch left there would outlive the
 image that needed it, invisibly.
@@ -429,7 +429,7 @@ it cannot fully trust.
 
 ## The trial harness, which is still installed
 
-Under `/etc/marwanos-trial/` on the bench. Nothing in the image was modified and
+Under `/etc/pc1-trial/` on the bench. Nothing in the image was modified and
 no build was pulled, because the bench's booted deployment is pinned to a driver
 `main` no longer carries and pulling is the one thing that must not happen here.
 
@@ -452,7 +452,7 @@ DP night session), so the harness is installed but inert — it changes nothing
 until greetd is pointed at it again. It survives on both deployments' `/etc`,
 so it is there for the next round without re-uploading anything. The harness
 gained two pieces during the night: the session file now sources
-`/etc/marwanos-trial/env` (VAR=value lines, allexport) so per-trial environment
+`/etc/pc1-trial/env` (VAR=value lines, allexport) so per-trial environment
 reaches gamescope, and `round2` runs env-varying trials the way `round` runs
 mode-varying ones. `/root/nvml_clocks.py` and `/root/nvml_lock.py` (NVML via
 ctypes; the image has no nvidia-smi) watch and lock GPU clocks.
@@ -508,7 +508,7 @@ known to be present without motion as well.)
 | Panel | Samsung Odyssey G85SD, 3440x1440 QD-OLED, over HDMI (DP unused by design — TVs are HDMI) |
 | Cable | PS5-certified Ultra High Speed HDMI — *cleared: clean on another laptop at the same mode* |
 | Compositor | gamescope 3.16, `--backend drm`, DRM master, no desktop underneath |
-| OS | MarwanOS (bootc image on ublue-os/base-main:43), kernel 7.1.8-100.fc43 |
+| OS | PC1 (bootc image on ublue-os/base-main:43), kernel 7.1.8-100.fc43 |
 | Kargs | `nvidia-drm.modeset=1`, `nvidia_drm.fbdev=1`, `video=HDMI-A-1:3440x1440@100` |
 
 ## The old elimination table (2026-08-11, one day, all N=1)

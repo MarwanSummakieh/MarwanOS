@@ -9,7 +9,7 @@ evidence. This result does not promote the whole OS to release-ready status.
 
 - Source: `cc199319111e0fe7e52f558b2f04b8cfb7dbd53e`.
 - Image: `ghcr.io/marwansummakieh/marwanos@sha256:a271f2ba2dedab79a5405c86e3a356dd4673208be468ec6a0afe62885623806b`.
-- [Successful image build and publication](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37611772871).
+- [Successful image build and publication](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37611772871).
 - Patched compositor: `gamescope-3.16.23-1.pc1.3.fc43.x86_64`, with
   `cap_sys_nice=ep` preserved. The staged source, RPM and immutable digest were
   checked before booting.

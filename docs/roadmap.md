@@ -1,4 +1,4 @@
-# PC1 / MarwanOS roadmap
+# PC1 roadmap
 
 The Fedora image this backlog was written against is gone; see [ADR 0014](adr/0014-yocto-replaces-fedora.md).
 Image, installer and update entries below refer to it.
@@ -44,7 +44,7 @@ Tekken verification, persistent play history and achievements are complete.
 
 ### Experimental implementation: Steam inside Stores
 
-The owner wants persistent MarwanOS navigation, a store selector on the left and
+The owner wants persistent PC1 navigation, a store selector on the left and
 the live Steam client in a large pane on the right, operated entirely by a
 controller. [ADR 0008](adr/0008-embedding-a-client-surface.md) now evaluates native
 X11 window embedding first on PC1's accepted Xorg backend. Steam's Big Picture

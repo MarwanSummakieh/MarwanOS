@@ -167,6 +167,6 @@ the final qcow2 passed consistency checking. The corrected-media boot VM,
 synthetic controller fixture and private registry were also stopped.
 The retained VM still references
 the private test registry; it is not a deployable production installation.
-[PR #8](https://github.com/MarwanSummakieh/MarwanOS/pull/8)
+[PR #8](https://github.com/MarwanSummakieh/pc1-os/pull/8)
 stays draft. The software findings must be resolved and retested before release;
 physical testing remains necessary after that.

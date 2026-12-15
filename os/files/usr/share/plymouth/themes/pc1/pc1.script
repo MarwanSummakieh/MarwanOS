@@ -1,0 +1,25 @@
+// PC1 boot identity, carried from the Windows PC1 repository. The firmware
+// frame already shows the large PC1 mark on this charcoal field. Plymouth keeps
+// it in exactly the same place, and holds that still frame while the Godot
+// shell comes up.
+// scripts/make-splash.sh owns every raster; edit the sources there.
+
+// BACKGROUND (#11161C), shared with the shell and its engine boot frame.
+Window.SetBackgroundTopColor(0.066667, 0.086275, 0.109804);
+Window.SetBackgroundBottomColor(0.066667, 0.086275, 0.109804);
+
+field.image = Image("field.png");
+field.scaled = field.image.Scale(Window.GetWidth(), Window.GetHeight());
+field.sprite = Sprite(field.scaled);
+field.sprite.SetX(0);
+field.sprite.SetY(0);
+
+pc1.image = Image("pc1.png");
+pc1.scale = Window.GetWidth() * 0.56 / pc1.image.GetWidth();
+pc1.height_scale = Window.GetHeight() * 0.34 / pc1.image.GetHeight();
+if (pc1.height_scale < pc1.scale) { pc1.scale = pc1.height_scale; }
+pc1.scaled = pc1.image.Scale(pc1.image.GetWidth() * pc1.scale,
+                             pc1.image.GetHeight() * pc1.scale);
+pc1.sprite = Sprite(pc1.scaled);
+pc1.sprite.SetX(Window.GetWidth() / 2 - pc1.scaled.GetWidth() / 2);
+pc1.sprite.SetY(Window.GetHeight() * 0.34 - pc1.scaled.GetHeight() / 2);

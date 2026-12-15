@@ -39,7 +39,7 @@ Two processes, one contract:
 
 - Godot has no native D-Bus or Unix-socket support. Rather than writing a GDExtension binding for libflatpak, keep the shell a pure renderer and put all system integration in a small Rust daemon.
 - The daemon outlives shell crashes: if the shell restarts (Phase 0 supervision), a running install continues and state is re-synced on reconnect.
-- Phase 2 (umu/Proton launching) and Phase 3 (settings backends) extend the same daemon with new modules — the shell/daemon contract is the permanent architecture of MarwanOS, not a Phase 1 hack.
+- Phase 2 (umu/Proton launching) and Phase 3 (settings backends) extend the same daemon with new modules — the shell/daemon contract is the permanent architecture of PC1, not a Phase 1 hack.
 
 ### Decisions
 
@@ -49,7 +49,7 @@ Two processes, one contract:
 | D2 | Flatpak installation | `--user` for the `player` user | No polkit prompts, no root, lives in `/var/home` (survives bootc image swaps) |
 | D3 | Store metadata | Flathub AppStream catalog, synced locally via libflatpak | Offline-capable browse/search; no dependency on a web API for core function. Flathub REST API optional later for "popular/trending" rows |
 | D4 | IPC | JSON-RPC 2.0 over WebSocket on `127.0.0.1:7411` | Godot 4 has `WebSocketPeer` built in — framing for free, no GDExtension. Auth via token file at `$XDG_RUNTIME_DIR/marwand.token`, mode 0600 |
-| D5 | App model | Single `LaunchTarget` type: `{id, source, name, icon, categories, launch_spec}` | `source = "flatpak"` today; `"umu"`, `"emulator"` later slot in without UI changes. Browser and games are the same object — the core MarwanOS thesis |
+| D5 | App model | Single `LaunchTarget` type: `{id, source, name, icon, categories, launch_spec}` | `source = "flatpak"` today; `"umu"`, `"emulator"` later slot in without UI changes. Browser and games are the same object — the core PC1 thesis |
 | D6 | Launch mechanism | Daemon spawns `flatpak run <appid>`, tracks the process group, emits `AppExited` | Shell never spawns anything; the daemon is the single supervisor of foreign processes |
 
 ### IPC contract (v1)

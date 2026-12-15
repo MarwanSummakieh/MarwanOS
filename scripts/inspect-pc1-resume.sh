@@ -84,13 +84,13 @@ def snapshot():
     if os.geteuid() == 0:
         user = ["runuser", "-u", "player", "--", *user]
     units = {}
-    for unit in ("greetd", "marwanos-windows"):
+    for unit in ("greetd", "pc1-windows"):
         code, value, error = command(["systemctl", "is-active", unit + ".service"])
         units[unit] = value if not error else value or error
     for unit in ("audio", "metadata", "achievements", "bluetooth", "notifications"):
-        code, value, error = command([*user, "is-active", f"marwanos-{unit}.service"])
+        code, value, error = command([*user, "is-active", f"pc1-{unit}.service"])
         units[unit] = value if not error else value or error
-    heartbeat = runtime / "marwanos/shell.ready"
+    heartbeat = runtime / "pc1/shell.ready"
     try:
         heartbeat_mtime = heartbeat.stat().st_mtime
     except OSError:
@@ -100,7 +100,7 @@ def snapshot():
         physical = text(event / "device/phys")
         if physical.startswith("pc1/application/slot"):
             names.append(physical)
-    endpoint = runtime / "marwanos/controller/endpoint.json"
+    endpoint = runtime / "pc1/controller/endpoint.json"
     try:
         state = endpoint.stat()
         private_endpoint = state.st_uid == player.pw_uid and stat.S_IMODE(state.st_mode) == 0o600
@@ -111,12 +111,12 @@ def snapshot():
             "power_state": text("/sys/power/state"), "mem_sleep": text("/sys/power/mem_sleep"),
             "nvidia": {path.parent.name: text(path) for path in Path("/proc/driver/nvidia/gpus").glob("*/information")},
             "processes": {"gamescope": process_ids(r"(^|/)gamescope( |$)", player.pw_uid),
-                          "shell": process_ids(r"(^|/)marwanos-shell( |$)", player.pw_uid),
-                          "session": process_ids(r"/session/marwanos-session", player.pw_uid),
+                          "shell": process_ids(r"(^|/)pc1-shell( |$)", player.pw_uid),
+                          "session": process_ids(r"/session/pc1-session", player.pw_uid),
                           "broker": process_ids(r"/controller/router\.py( |$)", player.pw_uid)},
             "units": units, "heartbeat_mtime": heartbeat_mtime,
-            "audio": json_file(runtime / "marwanos/audio/state.json") or {},
-            "controller_identities": json_file(home / ".local/state/marwanos/controller/slots.json"),
+            "audio": json_file(runtime / "pc1/audio/state.json") or {},
+            "controller_identities": json_file(home / ".local/state/pc1/controller/slots.json"),
             "virtual_pads": sorted(names), "private_endpoint": private_endpoint}
 
 
@@ -195,7 +195,7 @@ def main():
     if isinstance(observed, (int, float)) and math.isfinite(observed):
         since = datetime.datetime.fromtimestamp(observed, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
         code, output, error = command(["journalctl", "-b", "--since", since, "--no-pager", "-n", "60", "-g",
-            "PM:|suspend|resume|NVRM|Xid|GPU has fallen|segfault|gamescope|Controller|marwanos-session"])
+            "PM:|suspend|resume|NVRM|Xid|GPU has fallen|segfault|gamescope|Controller|pc1-session"])
         print("Resume/session/GPU journal since baseline:")
         print(output or error or "No matching records (journal permissions may limit player access).")
         readable = code in (0, 1) and not error

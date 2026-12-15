@@ -18,8 +18,8 @@ import subprocess
 import time
 
 
-ROOT = Path('/var/home/player/.local/share/marwanos/bloodborne')
-QUEUE = Path('/var/home/player/.local/share/marwanos/downloads/queue.json')
+ROOT = Path('/var/home/player/.local/share/pc1/bloodborne')
+QUEUE = Path('/var/home/player/.local/share/pc1/downloads/queue.json')
 TASK_ID = '5ab3526d0a62d0c9'
 TITLE_ID = 'CUSA03173'
 PACKAGES = {
