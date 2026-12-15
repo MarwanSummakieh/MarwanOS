@@ -73,7 +73,7 @@ state. No unlock was fabricated. The old image cannot activate BlueZ; the new
 candidate installs/enables it. Physical Bluetooth remains dependent on the dongle.
 
 All five component/integration PR CI checks pass. Candidate build for `ac66747`:
-[GitHub build](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37516255658),
+[GitHub build](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37516255658),
 tag `pc1-candidate-20261006`. Its publication/boot status must be checked separately
 before claiming release acceptance.
 
@@ -96,11 +96,11 @@ The published candidate was staged and booted after the user approved the reboot
 The staged root's build-info, shell/browser library, controller, Windows/download,
 audio, metadata, achievements, Bluetooth, notification and appscan payloads exist.
 All five image-owned user service units/default-wants links are present. The
-[retirement helper](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/retire-pc1-bench.sh) passed its actual target preview
+[retirement helper](https://github.com/MarwanSummakieh/pc1-os/blob/fedora-final/scripts/retire-pc1-bench.sh) passed its actual target preview
 without changing anything. It defaults to read-only; `--apply ac66747` backs up
 and disables bench startup configuration while retaining current running services.
 Use only immediately before the approved candidate reboot. The
-[restore helper](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/restore-pc1-bench.sh) restores those recorded overrides
+[restore helper](https://github.com/MarwanSummakieh/pc1-os/blob/fedora-final/scripts/restore-pc1-bench.sh) restores those recorded overrides
 before an approved rollback if needed. The candidate reboot completed at approximately
 19:34 UTC. An additional old notification override under `/etc/systemd/user` was
 backed up to `candidate-boot-backup-ac66747/etc-user` and retired; the worker then
@@ -201,7 +201,7 @@ read-only gate does not mean a fault-free cold boot.
 
 ## Candidate five: final postboot and metadata acceptance
 
-The replacement build succeeded in [run 37529881962](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37529881962).
+The replacement build succeeded in [run 37529881962](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37529881962).
 The published and booted image is
 `ghcr.io/marwansummakieh/marwanos:pc1-candidate-20261006-5`, source
 `0be4ae6b5ccef16a13691644c0e9cbf5da66c648`, immutable digest
@@ -491,7 +491,7 @@ for those mounts instead of assuming the visible `/usr/lib` file changed.
 
 ## Read-only release gate
 
-Run [accept-pc1-image.sh](https://github.com/MarwanSummakieh/MarwanOS/blob/fedora-final/scripts/accept-pc1-image.sh) on the target as root, or
+Run [accept-pc1-image.sh](https://github.com/MarwanSummakieh/pc1-os/blob/fedora-final/scripts/accept-pc1-image.sh) on the target as root, or
 from a Linux shell with `--host root@192.168.50.206`. Supply the actual published
 digest and baked source commit:
 
@@ -536,8 +536,8 @@ retained AVC/core evidence and full source-SHA matching. All eight passed locall
 
 Candidate9 source `3ff89cfeb569ba7bf85624ba84c232dbe5242853` published digest
 `sha256:e7c02f596fa3909c8e4a30de35ab477fcf158439ed3644014de6c409b2c6fc6d`.
-Its [image build](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37551813075)
-succeeded and [source checks](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37551809873)
+Its [image build](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37551813075)
+succeeded and [source checks](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37551809873)
 passed 210 backend tests with two optional skips, all headless shell fixtures and
 component pins (148/17/7/23/69). Actual postboot full-journal SELinux audit and
 updater-stage execution pass. The strict gate still fails one check: current-boot
@@ -563,7 +563,7 @@ cached command buffers, then release upscale/effect and output texture owners
 while driver state is alive. Normal signals, return and finalizers remain; the
 change adds no Vulkan device/instance destruction. Ten focused regressions and
 exact official SRPM preparation with `--fuzz=0` pass. The
-[candidate10 image build](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37555843652)
+[candidate10 image build](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37555843652)
 has succeeded; initial baked boot checks pass below, but subsequent normal exit
 still faults. Fresh candidate10 media passes its scoped VM checks below; overall
 release validation fails. The owner requested automated checks only; no further
@@ -627,7 +627,7 @@ Candidate10 source `77a3ede381837163d15c5b1c702e5a68709897d5` published digest
 The actual boot `5b5693c6-bb56-4b85-b7d5-527c013e653b` retains digest-only origin
 `ghcr.io/marwansummakieh/marwanos@sha256:76bdea953d2dc4d5c4e995ac48d64f3214df9ff26b4a63004ecbebe1226461c1`
 and runs gamescope `3.16.23-1.pc1.2.fc43.x86_64`. Its successful
-[image build](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37555843652)
+[image build](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37555843652)
 includes passing source checks: 215 tests total, 213 passes and two optional skips.
 
 At the initial observation, both compositor verification and the strict postboot software gate report

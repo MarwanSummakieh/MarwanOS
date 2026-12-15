@@ -3,8 +3,8 @@
 set -euo pipefail
 test "$(id -u)" = 0
 stage=/var/tmp/fdm-controller-icon-20261005.png
-app=/var/home/player/.local/share/marwanos/portable/fdm-controller-20261005
-manifest=/var/home/player/.local/share/marwanos/windows/apps/local-fdm-controller-20261005.json
+app=/var/home/player/.local/share/pc1/portable/fdm-controller-20261005
+manifest=/var/home/player/.local/share/pc1/windows/apps/local-fdm-controller-20261005.json
 test -s "$stage"
 test -s "$app/FDM.exe"
 test -s "$manifest"
@@ -26,9 +26,9 @@ install -o player -g player -m 0644 "$stage" "$app/icon.png"
 runuser -u player -- python3 - <<'PY'
 import json
 from pathlib import Path
-manifest=Path('/var/home/player/.local/share/marwanos/windows/apps/local-fdm-controller-20261005.json')
+manifest=Path('/var/home/player/.local/share/pc1/windows/apps/local-fdm-controller-20261005.json')
 entry=json.loads(manifest.read_text())
-entry['icon']='/var/home/player/.local/share/marwanos/portable/fdm-controller-20261005/icon.png'
+entry['icon']='/var/home/player/.local/share/pc1/portable/fdm-controller-20261005/icon.png'
 temporary=manifest.with_suffix('.tmp')
 with temporary.open('w') as stream:
     import os

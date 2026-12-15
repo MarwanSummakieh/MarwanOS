@@ -1,7 +1,7 @@
 # Consolidated release candidate — 10 October 2026
 
 Branch: `codex/release-candidate-20261010`.
-Review: [draft PR #8](https://github.com/MarwanSummakieh/MarwanOS/pull/8).
+Review: [draft PR #8](https://github.com/MarwanSummakieh/pc1-os/pull/8).
 
 This candidate consolidates the October 8–10 console interface and volume popup,
 native Downloads, Chromium extensions and controller panel, Windows registration,
@@ -19,8 +19,8 @@ checkout. Those later edits remain outside this candidate and its test results.
 - Image digest: sha256:7cc2e27d916f519f1d15bb5acb7df29860a7c7b676ab64997beccb40d2b815ab
 - Image version: 0.0.202610101505
 - Exact image source: `23ef47c31b13fed62adb5dbedb0aefd54d4beb6c`
-- [Image build and publication](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/38061751758)
-- [Passing source checks](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/38061752374)
+- [Image build and publication](https://github.com/MarwanSummakieh/pc1-os/actions/runs/38061751758)
+- [Passing source checks](https://github.com/MarwanSummakieh/pc1-os/actions/runs/38061752374)
 - Source archive SHA-256: `2dd587f117ebcffa56c592d412609a8133af47caa970a4437907c98e2201b749`
 
 The report is a documentation-only follow-up to the exact image source above.

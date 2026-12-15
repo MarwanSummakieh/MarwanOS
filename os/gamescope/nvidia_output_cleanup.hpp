@@ -1,4 +1,4 @@
-// MarwanOS: release Vulkan owners while the NVIDIA driver/backend are alive.
+// PC1: release Vulkan owners while the NVIDIA driver/backend are alive.
 // This runs from the stopped compositor's ordinary shutdown path, not atexit.
 #pragma once
 

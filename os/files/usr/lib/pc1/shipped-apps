@@ -1,0 +1,77 @@
+# The applications this image ships, one Flathub id per line.
+#
+# THIS FILE IS THE ONE ALLOW-LIST, read by two consumers with two very
+# different stakes in it:
+#
+#   * pc1-appctl treats it as a privilege boundary: an install or
+#     uninstall request from the shell is refused unless the id it names is
+#     in here, exactly. It used to carry this list inline, and moving it out
+#     was only acceptable because the file lives in /usr/lib -- image state,
+#     read-only at runtime under composefs -- so "root-owned list in a
+#     root-only script" and "root-owned file the script reads" are the same
+#     trust boundary. A list in /etc or /var would NOT be: those are writable
+#     machine state, and the allow-list would stop being part of the image.
+#
+#   * pc1-storeart treats it as a shopping list: every id here gets its
+#     Flathub icon prefetched into /var/pc1/store/icons so the store
+#     screen renders from disk instead of from the network.
+#
+# The shell's catalogue (shell/src/catalogue.gd, AVAILABLE_APPS) mirrors these
+# ids by hand -- trimmed to the same three in the same change, so the two
+# agree today. A name there that is missing here produces a card whose press
+# root refuses, which is the safe direction for the two to disagree in if
+# they ever drift again. Phase 1 deletes all of it: marwand owns the app set
+# and serves it over RPC.
+#
+# THE SET IS ONE. Steam is the games library, and that is the whole list --
+# because every other job this appliance does is now done by the shell itself
+# rather than by an application it installs. Browsing files was the first
+# (the Files screen), and browsing the WEB was the last: browser-engine puts Chromium's
+# engine inside the shell binary, so there is no browser to install.
+#
+# THE BROWSER JOB LEFT THIS FILE ON 2026-08-11, having been held by two
+# applications in four days. Zen went first ("not a controller friendly
+# browser"). org.chromium.Chromium replaced it for about a day, in kiosk mode,
+# and went the same way for a subtler reason: kiosk is a FLAG on somebody
+# else's program -- their profile, their updates, their crash dialogs, one
+# changed default away from a window this machine cannot dismiss. The owner
+# asked for "my own custom made chromium that is only the engine inside my
+# launcher", and an installed application cannot be that no matter which flags
+# it is started with. See browser-engine/src/browser_engine.h.
+#
+# What this means for the list: a browser can never come back as a line here,
+# because a line here is an application, and the browser is no longer one.
+# Kodi left on 2026-08-11 on the owner's word -- "kodi is out no need to have
+# it at all" -- taking the media-player job with it: a video opened from the
+# Files screen now says it has no player, which is honest until the use
+# returns. The five before it (Dolphin, RetroArch, VLC, Moonlight, Spotify)
+# each duplicated a job something here already does; any id can come back
+# with one line here and one in the display_name table when the use arrives.
+#
+# ZEN LEFT ON 2026-08-11, the same day it was told it was living on borrowed
+# time: "zen is not a controller friendly browser so we need a replacement...
+# we use chromium because it is simply more performant." Zen held the browser
+# job for four days, and what it was actually used for -- the store's buy page,
+# documents from the Files screen -- is a job for an engine, not for a
+# browser's own UI: the shell launches Chromium in kiosk mode with the pad
+# bridge as the pointer, so the tabs-and-toolbars face Zen was chosen for
+# never reaches the television at all. (The irony is noted: Steam's own UI is
+# this same engine.) One line here and one in the display_name table bring
+# any browser back.
+#
+# AND STEAM IS OUT TOO, on the owner's 2026-08-13 instruction: "without steam I
+# do not want to install steam anymore". It sat here as the one shipped app
+# until this stick was cut. The short history, since the headstones above earn
+# theirs: this project wrote its own Steam client, deleted it in favour of
+# Valve's Big Picture, and then found Big Picture was a one-way door -- it takes
+# the Guide button, its own Shut Down does nothing without SteamOS's session
+# manager, and this image has no console login to escape to.
+#
+# THE FILE IS NOW EMPTY OF IDS AND THAT IS A VALID STATE, not a mistake to
+# repair. flatpak-install is driven by the enable symlinks in the Containerfile,
+# one per id, and there are none; nothing reads this file expecting a minimum.
+# One line here and one symlink there bring an app back.
+#
+# Lines starting with # and blank lines are ignored. Ids only -- no globs, no
+# comments on the same line as an id. Matching everywhere is exact string
+# equality, so a stray space here is an app that silently stops existing.

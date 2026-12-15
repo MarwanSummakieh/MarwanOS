@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-SESSION = Path(__file__).resolve().parents[1] / 'os/files/usr/lib/marwanos/session/marwanos-session'
+SESSION = Path(__file__).resolve().parents[1] / 'os/files/usr/lib/pc1/session/pc1-session'
 SETTING = 'LD_LIBRARY_PATH'
 
 

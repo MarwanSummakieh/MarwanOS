@@ -1,10 +1,9 @@
-# PC1 / MarwanOS
+# PC1
 
 PC1 is a console experience on PC hardware: boot into a custom Linux shell,
 install and play games, browse the web, and manage files using **only a
-controller**. MarwanOS is the operating system that delivers it: its own Linux
-image, built with Yocto, with a Godot shell, Steam, and managed Wine/Proton for
-Windows applications. The product aims for
+controller**. It runs its own Linux image, built with Yocto, with a Godot shell,
+Steam, and managed Wine/Proton for Windows applications. The product aims for
 the continuity of a PS5 experience; it is not affiliated with Sony.
 
 > **Build status, December 2026.** The Fedora / Universal Blue base has been
@@ -12,7 +11,7 @@ the continuity of a PS5 experience; it is not affiliated with Sony.
 > image whose layers are not in this repository yet, so nothing here builds an
 > OS image. This repository holds the shell, browser, helpers, units and tests.
 > The last Fedora build is tagged
-> [`fedora-final`](https://github.com/MarwanSummakieh/MarwanOS/tree/fedora-final).
+> [`fedora-final`](https://github.com/MarwanSummakieh/pc1-os/tree/fedora-final).
 
 ## Product requirements
 
@@ -67,7 +66,7 @@ data live separately under `/var` and the player's home.
 |---|---|
 | [os/files/](os/files/) | Helpers, systemd units and image-owned resources |
 | [shell/](shell/) | Godot project and controller UI |
-| [mowser/](mowser/) | The CEF (Chromium) GDExtension behind the shell's browser |
+| [browser-engine/](browser-engine/) | The CEF (Chromium) GDExtension behind the shell's browser |
 | [config/](config/) | Pinned Godot, CEF and godot-cpp versions |
 | [scripts/](scripts/) | Development, bench and verification tooling |
 | [pc1-components.json](pc1-components.json) | Pinned commits and file ownership for the component repositories |
@@ -83,7 +82,7 @@ in their own repositories and copied here at pinned commits
 
 | Repository | Owns |
 |---|---|
-| [pc1-shell](https://github.com/MarwanSummakieh/pc1-shell) | Godot shell, embedded Chromium (Mowser), Files and keyboard |
+| [pc1-shell](https://github.com/MarwanSummakieh/pc1-shell) | Godot shell, embedded Chromium, Files and keyboard |
 | [pc1-installers](https://github.com/MarwanSummakieh/pc1-installers) | Windows/Proton installation worker, setup bridge and recipes |
 | [pc1-controllers](https://github.com/MarwanSummakieh/pc1-controllers) | Linux input broker and application-controller routing |
 | [pc1-services](https://github.com/MarwanSummakieh/pc1-services) | Audio manager and notification inbox |
@@ -123,5 +122,4 @@ documents are not implementation instructions for this milestone.
 ## License
 
 MIT. See [LICENSE](LICENSE). Bundled third-party assets keep their own licenses
-(for example the Inter font in `os/branding/fonts/` and the Phosphor icons in
-`shell/assets/phosphor/`).
+(for example the Phosphor icons in `shell/assets/phosphor/`).

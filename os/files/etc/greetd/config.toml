@@ -19,7 +19,7 @@ vt = 1
 # as a logind session of class "user" -- which is what lets `player` be a locked
 # account with no password and still reach a session. The one-shot behaviour is
 # guarded by greetd's runfile in /run, so every cold boot gets it again.
-command = "/usr/lib/marwanos/session/marwanos-session"
+command = "/usr/lib/pc1/session/pc1-session"
 user = "player"
 
 [default_session]
@@ -33,7 +33,7 @@ user = "player"
 # Sessions started this way are logind class "greeter" rather than "user".
 # M1's acceptance check reads `loginctl`, so expect that difference after any
 # session restart and do not read it as a fault.
-command = "/usr/lib/marwanos/session/marwanos-session"
+command = "/usr/lib/pc1/session/pc1-session"
 user = "player"
 
 [general]

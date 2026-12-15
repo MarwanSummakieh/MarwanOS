@@ -1,4 +1,4 @@
-# Handoff — where MarwanOS is right now
+# Handoff — where PC1 is right now
 
 > Historical handoff: this file describes earlier iterations, including removed
 > Steam-client and browser code. For the current PC1 requirements and checked-in
@@ -24,7 +24,7 @@ the games folder in home so choose whatever gives me control."*
 `steamproto` (its protobuf codec), `storeart` (an artwork prefetcher), their
 three units, and the whole storefront UI — `stores_screen.gd` at 2217 lines,
 `steamfront.gd`, `store_front_tile.gd`, `store_tab.gd`. Search, wishlist,
-prices and the buy door that opened Valve's store in mowser are all gone. The
+prices and the buy door that opened Valve's store in browser-engine are all gone. The
 owner asked for a rebuild from zero *including* the QR sign-in that already
 worked; what survives of it is a written protocol specification, not code.
 
@@ -36,7 +36,7 @@ button reaches it, and the only sign of it is the process pill. See
 [ADR 0010](adr/0010-our-own-steam-client.md) for the argument, and
 [the seam contract](steam-client-contract.md) for every path and verb.
 
-**What is new.** Four programs under `/usr/lib/marwanos/steam` — `protocodec`
+**What is new.** Four programs under `/usr/lib/pc1/steam` — `protocodec`
 (protobuf), `steamd` (sign-in, tokens, library, art), `steamdl` (the download
 queue) and `steamlaunch` (three launch tiers) — plus DepotDownloader 3.4.0
 pinned into the image, two units, and a shell screen that is a library and
@@ -77,23 +77,23 @@ nothing has run on the bench. The `SteamClient` change means even the parts
 that worked before are being exercised in a new configuration. Unresolved: the
 appinfo sidecar that supplies `buildid` has no producer yet, so an install
 today commits with `buildid 0` and walks into the third trap; and
-`/var/marwanos/store/meta` lost its only writer with `storeart`, so the details
+`/var/pc1/store/meta` lost its only writer with `storeart`, so the details
 panel has no Steam description to draw until something fills it.
 
 ---
 
-## The browser is MOWSER: Chromium's engine inside the shell (2026-08-11/12)
+## The browser is BROWSER_ENGINE: Chromium's engine inside the shell (2026-08-11/12)
 
 **On the owner's word:** *"I wanted to fork it and make my own custom made
-chromium that is only the engine inside my launcher aka mowser."* The kiosk
+chromium that is only the engine inside my launcher aka browser-engine."* The kiosk
 Chromium below lasted about a day. Kiosk mode is a *flag* on somebody else's
 program — their profile, their updates, their crash dialogs, one changed
-default away from a window this machine cannot dismiss. Mowser is the engine
+default away from a window this machine cannot dismiss. The browser engine is the engine
 as a **library**: CEF (Chromium Embedded Framework, the same thing Steam's own
 UI is built on) linked into the shell binary, rendering off-screen into a Godot
 texture, with every pixel around the page drawn by this repo.
 
-- **`mowser/`** — a GDExtension. `MowserView` is a `Control`: it navigates,
+- **`browser-engine/`** — a GDExtension. `BrowserEngineView` is a `Control`: it navigates,
   paints and takes input, and deliberately does nothing else. No cursor, no
   error page, no keyboard, no key bindings — those are `browser_screen.gd`'s,
   in the rail's theme.
@@ -114,11 +114,11 @@ texture, with every pixel around the page drawn by this repo.
 |---|---|
 | CEF 151 headers need **C++20** | `cef_scoped_refptr.h` won't parse |
 | godot-cpp has no 4.6/4.7 branch | built from the engine's own `--dump-extension-api` instead |
-| Godot's exporter **copies** the `.so` beside the binary | path must be `res://`, but the rpath must be absolute `/usr/lib/marwanos/mowser` |
-| The `/usr/lib/marwanos` chmod sweep | strips SUID off `chrome-sandbox` unless the payload is pruned |
+| Godot's exporter **copies** the `.so` beside the binary | path must be `res://`, but the rpath must be absolute `/usr/lib/pc1/browser-engine` |
+| The `/usr/lib/pc1` chmod sweep | strips SUID off `chrome-sandbox` unless the payload is pruned |
 | CEF wants its data **flat** beside `libcef.so` | a `resources/` subdir aborts with `Invalid file descriptor to ICU data` |
 | An in-process CEF `abort()` | kills the **shell** — a black TV. Pre-flight checks are load-bearing |
-| Chromium refuses to sandbox **root** | harness only: `MARWANOS_MOWSER_NO_SANDBOX`, honoured solely at euid 0 |
+| Chromium refuses to sandbox **root** | harness only: `PC1_BROWSER_ENGINE_NO_SANDBOX`, honoured solely at euid 0 |
 | `CreateBrowser` is **async** | anything asked for before `OnAfterCreated` must be replayed |
 | OSR `background_color` defaults to **transparent** | an opaque page draws as nothing |
 | `String.join` needs a **PackedStringArray** | handed an `Array` it returns `""` — silently |
@@ -156,7 +156,7 @@ first session of a boot went through the login lane and ran Steam fine; every
 **restarted** session comes from the greeter lane (`default_session`), lands in
 `xdm_t`, and under enforcing policy `xdm_t` may not `remount` `device_t` or
 `dosfs_t` — which bwrap must do to build any flatpak sandbox. So on any session
-after the first, **every** `flatpak run` — which since mowser landed means Steam
+after the first, **every** `flatpak run` — which since browser-engine landed means Steam
 and every game, i.e. everything this appliance is for — died in ~2s:
 `bwrap: Can't bind mount /oldroot/dev on /newroot/dev: … Permission denied`.
 The gamescope-was-down confound was resolved against it: the 22:23 session's
@@ -165,7 +165,7 @@ crashes all happened with its compositor up (pid 76908, still alive at 22:39).
 **The fixes (this build):**
 
 - **The session leaves xdm_t itself.** After the systemd-cat re-exec,
-  marwanos-session checks `id -Z`, probes `runcon` with a throwaway child, and
+  pc1-session checks `id -Z`, probes `runcon` with a throwaway child, and
   re-execs into the exact context pam_selinux already selected. Probed before
   committed, env-guarded against loops, degrades loudly to today's behaviour.
   `setexec`, the `xdm_t → unconfined_t` transition, and the two remounts
@@ -180,7 +180,7 @@ crashes all happened with its compositor up (pid 76908, still alive at 22:39).
 
   | file | type | `unconfined_t … entrypoint` |
   |---|---|---|
-  | `/usr/lib/marwanos/session/marwanos-session` | `lib_t` | **DENIED** |
+  | `/usr/lib/pc1/session/pc1-session` | `lib_t` | **DENIED** |
   | `/bin/sh` | `bin_t` | ALLOWED |
   | `/usr/bin/bash` | `shell_exec_t` | ALLOWED |
 
@@ -234,7 +234,7 @@ empty. So the QR appeared, the QR rotated every 30s, and **only the approval**
 was broken.
 
 **This is the second time this exact trap has cost this tree a feature** —
-`marwanos-storeart` hit it in its own way and already carried a hand-walked
+`pc1-storeart` hit it in its own way and already carried a hand-walked
 `tsv_field`. steamfront now carries the same helper, both parse sites use it,
 and the Containerfile greps both files for it plus the absence of the
 collapsing `read`.
@@ -261,7 +261,7 @@ investigation owns its boot schedule, so this work was deliberately shipped
 without a `bootc upgrade`.
 
 **And then the bench confirmed it a second time, by accident.** Mid-session
-somebody upgraded and rebooted it onto `ac909b1` (the mowser image; the pinned
+somebody upgraded and rebooted it onto `ac909b1` (the browser-engine image; the pinned
 610.57.04 deployment is now the *rollback*, and the booted one runs 610.43.03 —
 flagged for whoever owns the driver pin). On that fresh boot the session and the
 shell are **`unconfined_t`**, there is exactly **one** `xdm_t` denial in the
@@ -311,17 +311,17 @@ one: A on a library tile opens the game's storefront page
 install (`apps: install requested for …`). A shelf tile that seems not to
 install on the first press is behaving as designed.
 
-**One flag for mowser, untested and worth knowing before its first boot.**
+**One flag for browser-engine, untested and worth knowing before its first boot.**
 Until this change the shell itself ran in `xdm_t` — measured, not inferred:
 `/proc/<shell pid>/attr/current` said so on the bench. CEF's sandbox does the
 same class of namespace and mount work bwrap does, and `xdm_t` is precisely the
 domain that was denied it; an in-process CEF `abort()` takes the shell down
-with it, which is the black TV the mowser section warns about. After this
+with it, which is the black TV the browser-engine section warns about. After this
 change the session (and therefore the shell, and therefore CEF) runs as
 `unconfined_t`, which is strictly more permissive — so this fix plausibly
-removes a first-boot failure mowser has never had the chance to hit. **Nobody
+removes a first-boot failure browser-engine has never had the chance to hit. **Nobody
 has measured what CEF's sandbox actually needs from policy**, so treat that as
-a lead, not a result: if the shell dies on mowser's first hardware boot,
+a lead, not a result: if the shell dies on browser-engine's first hardware boot,
 `journalctl | grep denied` and the shell's own domain are the first two things
 to read.
 
@@ -372,10 +372,10 @@ question in the project.** Two boots that evening (`0.0.202608071627`, commit
 `92535a5`, root `4f118398…`). What the journal shows:
 
 ```
-marwanos-shell: wifi state: connected (Marwan 5)
+pc1-shell: wifi state: connected (Marwan 5)
 ```
 
-**ADR 0004's "the Predator's wifi does not associate under MarwanOS" is dead.**
+**ADR 0004's "the Predator's wifi does not associate under PC1" is dead.**
 It was misdiagnosed as a hardware limitation, re-diagnosed on 2026-08-07 as
 Windows Fast Startup holding the CNVi radio, and is now *demonstrated* fixed:
 the radio came up, NetworkManager saw it, and the shell's new Wi-Fi seam
@@ -515,7 +515,7 @@ record in [ADR 0005](adr/0005-compositor-decision.md), which is **Accepted**:
 ## The wifi was never a driver problem (2026-08-07)
 
 Everything written before today assumed this chassis simply does not do wifi
-under MarwanOS, and treated ethernet as the only way in. That was a symptom
+under PC1, and treated ethernet as the only way in. That was a symptom
 recorded as a hardware limitation. The 2026-08-07 journal says otherwise:
 
 ```
@@ -531,7 +531,7 @@ needs adding.
 `0000:00:14.3` is Intel CNVi wifi integrated into the PCH, and the host Windows
 install has **`HiberbootEnabled = 1`** — Fast Startup on. Windows "Shut down" is
 then a hybrid shutdown that hibernates the kernel session rather than powering
-off, and the device is still claimed when MarwanOS boots. NetworkManager never
+off, and the device is still claimed when PC1 boots. NetworkManager never
 gets a wifi interface at all, which is exactly what the journal shows.
 
 Two consequences worth carrying:
@@ -562,11 +562,11 @@ comes back. Nothing on the TV said any of that. Now it does, without bending
 the shell-is-a-renderer rule:
 
 - **System services write one-word state files; the shell only reads them.**
-  A new `marwanos-netcheck` loop probes Flathub — the download source, not a
+  A new `pc1-netcheck` loop probes Flathub — the download source, not a
   generic beacon — every 15 s and writes `online`/`offline` to
-  `/run/marwanos/network.state` (file rewritten every cycle so a lost file
+  `/run/pc1/network.state` (file rewritten every cycle so a lost file
   heals; journal logs transitions only). The Flathub installer narrates itself
-  into `/run/marwanos/install.<app-id>.state` (`waiting-network`,
+  into `/run/pc1/install.<app-id>.state` (`waiting-network`,
   `no-network`, `downloading`, `no-space`, `failed`; removed on success, when
   the stamp takes over). *Those paths were `steam-install.state` until the
   installer was generalised later the same session — see below.*
@@ -575,8 +575,8 @@ the shell-is-a-renderer rule:
   `--network=none` stays clean. netcheck also writes `network.info` (one line:
   `wifi HomeNet`, `ethernet …`, `link eth0`, `none`) for the settings rows.
 - Fixture lever for desk runs: `STATUS_DIR=/some/dir scripts/run-shell-wsl.sh`
-  bind-mounts fixture files and sets `MARWANOS_SHELL_STATUS_DIR` (same shape
-  as `MARWANOS_SHELL_WINDOWED`); edits to the fixtures show up live.
+  bind-mounts fixture files and sets `PC1_SHELL_STATUS_DIR` (same shape
+  as `PC1_SHELL_WINDOWED`); edits to the fixtures show up live.
 
 ## The home screen moved to the PS5 shape (2026-08-07, same session)
 
@@ -605,8 +605,8 @@ amendment** (which also amends phase-0-plan's "store" non-goal):
 
 ## The rail lists what is actually installed (2026-08-07, same session)
 
-The twelve placeholders are **deleted**. `marwanos-appscan` enumerates desktop
-entries the way GNOME's app launcher does and writes `/run/marwanos/apps.tsv`;
+The twelve placeholders are **deleted**. `pc1-appscan` enumerates desktop
+entries the way GNOME's app launcher does and writes `/run/pc1/apps.tsv`;
 the `Installed` autoload polls it and the rail renders it, with **real PNG
 icons** loaded off the running system. ADR 0006's **fourth amendment** has the
 reasoning.
@@ -632,20 +632,20 @@ reasoning.
 
 - **Firefox is removed from the image.** The ublue base ships it — 295 MB plus
   49 MB of langpacks — and nothing here asked for it. It had to go rather than
-  be hidden: `marwanos-appscan` lists what is installed with no deny-list for
+  be hidden: `pc1-appscan` lists what is installed with no deny-list for
   "things we would rather you did not see", so an image carrying Firefox would
   put it on the rail. `firefox-langpacks` is named explicitly in the removal
   because it requires `firefox`; nothing else does.
 - **Zen installs from Flathub on first boot**, as `app.zen_browser.zen`, the
   same way Steam does.
-- **`marwanos-steam-install` is gone**, replaced by
-  `marwanos-flatpak-install@.service` — a **template**, instanced per app id,
+- **`pc1-steam-install` is gone**, replaced by
+  `pc1-flatpak-install@.service` — a **template**, instanced per app id,
   with the script taking the id as its argument. Two apps made the choice
   explicit: either a near-copy of a 100-line installer with one identifier
   changed, or the identifier becomes a parameter. Adding an app is now one
   `.wants` symlink in the Containerfile.
-- **State file names changed with it**: `/run/marwanos/install.<id>.state`
-  (now `<state>TAB<display-name>`) and the stamp `/var/marwanos/installed.<id>`.
+- **State file names changed with it**: `/run/pc1/install.<id>.state`
+  (now `<state>TAB<display-name>`) and the stamp `/var/pc1/installed.<id>`.
   No migration concern — no stick has ever booted with Steam installed.
 - **Pending installs now show as rail cards** so a first boot explains itself
   during a multi-hundred-MB download: the scanner emits a record per pending
@@ -677,7 +677,7 @@ signals survive the rewiring.
 ## The current stick
 
 **Reflashed 2026-08-07 from `main` @ `53aab6d` and VERIFIED.** It carries
-`MarwanOS (Phase 0, 0.0.202608070940)` — the rail-bleed fix plus the settings
+`PC1 (Phase 0, 0.0.202608070940)` — the rail-bleed fix plus the settings
 page, the rail resting fix and the focus ring. Image file at
 `/var/tmp/settings-out/image/disk.raw`. Not yet booted.
 
@@ -694,7 +694,7 @@ there are now four sets in play:
 | `29a49b23…` / `87325747…` | `0.0.202608070940`, settings + rail resting + ring | **on the stick now** |
 | `808ec849…` / `6710ff47…` | `0.0.202608060857`, rail bleed fixed — **never booted**, GPT corrupted before it could | `/var/tmp/rail2-out/image/disk.raw` |
 | `37b88f9d…` / `01c4b345…` | `0.0.202608052341`, booted and ran, cards cropped at the sides | `/var/tmp/rail-out/image/disk.raw` |
-| `6487cf7d…` / `010befbf…` | `0.0.202608051352`, the 2026-08-05 known-good | `/var/lib/marwanos-images/` |
+| `6487cf7d…` / `010befbf…` | `0.0.202608051352`, the 2026-08-05 known-good | `/var/lib/pc1-images/` |
 
 The command line baked into its UKI, which is the thing that cannot be edited at
 boot and therefore the thing worth reading before blaming anything else:
@@ -717,14 +717,14 @@ VERIFY_ONLY=yes scripts/flash-usb.sh /var/tmp/rail-out/image/disk.raw /dev/sde
 
 ### The rollback artifact
 
-`/var/lib/marwanos-images/known-good-0.0.202608051352-from-21151fc.raw` — the exact
+`/var/lib/pc1-images/known-good-0.0.202608051352-from-21151fc.raw` — the exact
 image that booted successfully three times on 2026-08-05, kept read-only (0444) so
 no build can point `OUT_DIR` at it. It is **already UKI-processed**, so putting it
 back is a plain write with no `make-usb.sh` step:
 
 ```sh
 FLASH_CONFIRM=yes scripts/flash-usb.sh \
-    /var/lib/marwanos-images/known-good-0.0.202608051352-from-21151fc.raw /dev/sde
+    /var/lib/pc1-images/known-good-0.0.202608051352-from-21151fc.raw /dev/sde
 ```
 
 **Pull sticks physically while still attached to WSL.** Windows rewrites the GPT of
@@ -759,10 +759,10 @@ stick.
 ```
 
 ```sh
-journalctl -D <root>/ostree/deploy/*/var/log/journal -b -1 -t marwanos-session -o cat
+journalctl -D <root>/ostree/deploy/*/var/log/journal -b -1 -t pc1-session -o cat
 ```
 
-`-t marwanos-session`, never `-u greetd`: the session's processes live in
+`-t pc1-session`, never `-u greetd`: the session's processes live in
 `session-cN.scope` and everything they print carries that one tag.
 
 ## The desk loop
@@ -826,17 +826,17 @@ Each of these is documented at length where it bites; this is only the index.
 | `/opt` and `/usr/local` are ostree symlinks into `/var`; installing there fails at build time | `os/Containerfile` (the Godot toolchain lives at `/godot`) |
 | `usermod -aG` silently no-ops when the group is only in `/usr/lib/group` | `os/Containerfile`, the sysusers block |
 | Piping `lsinitrd` into `grep -q` under `pipefail` exits 141 | `os/Containerfile`, the initramfs assertions |
-| `MARWANOS_*` ARGs must stay at the bottom, or a timestamped version invalidates dnf and dracut every build (515s vs 70s) | `os/Containerfile` |
-| ~~The Predator's wifi does not associate under MarwanOS~~ — **misdiagnosed; see below** | [ADR 0004](adr/0004-session-compositor-scaffold.md) |
+| `PC1_*` ARGs must stay at the bottom, or a timestamped version invalidates dnf and dracut every build (515s vs 70s) | `os/Containerfile` |
+| ~~The Predator's wifi does not associate under PC1~~ — **misdiagnosed; see below** | [ADR 0004](adr/0004-session-compositor-scaffold.md) |
 | Windows Fast Startup leaves the CNVi wifi claimed, so `iwlwifi` probe times out — **confirmed and cleared 2026-08-07: with Fast Startup off the radio associates** | this file, 2026-08-07 |
-| A download with no visible progress reads as a hung machine; narrate bytes, not phases | `os/files/usr/lib/marwanos/flatpak-install`, `progress_ticker` |
+| A download with no visible progress reads as a hung machine; narrate bytes, not phases | `os/files/usr/lib/pc1/flatpak-install`, `progress_ticker` |
 
 ### VM harness
 
 QEMU + OVMF inside WSL, booting the real raw image with a diagnostic unit injected
 into the ostree deployment before boot. It proves everything except the two things
 a VM structurally cannot: no NVIDIA DRM device, no eDP panel. The pattern —
-loop-mount partition 4, write `/etc/marwanos/diag.sh` plus a `multi-user.target`
+loop-mount partition 4, write `/etc/pc1/diag.sh` plus a `multi-user.target`
 oneshot into the deployment, boot with `-serial file:` — is worth reusing verbatim.
 Note the image no longer carries `console=ttyS0`; add it back per-run via
 `EXTRA_KARGS` if serial capture is wanted.
@@ -862,12 +862,12 @@ itself.** Every recovery path needs a network, and giving it one meant a second
 computer and a hand-written NetworkManager profile. ADR 0006's **fifth
 amendment** reverses that, for Wi-Fi only.
 
-- **`marwanos-wifi`** (new service) owns every `nmcli` call. It writes
-  `/run/marwanos/wifi.state` (`no-device`, `rf-killed`, `idle`, `scanning`,
-  `connecting`, `connected`, `failed` + detail) and `/run/marwanos/wifi.networks`
+- **`pc1-wifi`** (new service) owns every `nmcli` call. It writes
+  `/run/pc1/wifi.state` (`no-device`, `rf-killed`, `idle`, `scanning`,
+  `connecting`, `connected`, `failed` + detail) and `/run/pc1/wifi.networks`
   (`ssid TAB signal TAB security TAB in-use`, deduped by SSID keeping the
   strongest, sorted by signal).
-- **The shell asks by writing a file** — `/run/marwanos/wifi/request`, three
+- **The shell asks by writing a file** — `/run/pc1/wifi/request`, three
   verbs (`scan`, `connect`, `forget`), one field per line. This is the first
   seam here that goes both ways. It is deliberately narrow: no "run this", and
   the SSID reaches `nmcli` as an argv element, never interpolated — anyone in

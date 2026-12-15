@@ -18,7 +18,7 @@ import subprocess
 import urllib.request
 import xml.etree.ElementTree as ET
 
-ROOT = Path('/var/home/player/.local/share/marwanos/bloodborne')
+ROOT = Path('/var/home/player/.local/share/pc1/bloodborne')
 VERSION = '0.4'
 SHA256 = 'b279fe5cd39651ce374d065a84de7dfacd5dda703874effc8c2d35f3fccc754c'
 URL = ('https://github.com/deadinside28/bloodborne_pc/releases/download/0.4/'
@@ -35,7 +35,7 @@ def main():
     parser.add_argument('--activate', action='store_true')
     args = parser.parse_args()
     if os.geteuid() != 0:
-        parser.error('run as root on the MarwanOS bench')
+        parser.error('run as root on the PC1 bench')
     for proc in Path('/proc').iterdir():
         if not proc.name.isdigit():
             continue
@@ -119,16 +119,16 @@ def main():
     xml = ET.Element('Patch')
     ET.SubElement(xml, 'ID').text = 'CUSA03173'
     metadata = ET.SubElement(xml, 'Metadata', {
-        'Title': 'Bloodborne', 'Name': 'MarwanOS ultrawide camera aspect',
+        'Title': 'Bloodborne', 'Name': 'PC1 ultrawide camera aspect',
         'AppVer': '01.09', 'AppElf': 'eboot.bin', 'isEnabled': 'true',
-        'Author': 'Kyo; MarwanOS display ratio adjustment',
+        'Author': 'Kyo; PC1 display ratio adjustment',
         'Note': 'Camera aspect address from the official 21:9 patch; native renderer handles scene/UI sizes.',
     })
     ET.SubElement(ET.SubElement(metadata, 'PatchList'), 'Line', {
         'Type': 'float32', 'Address': '0x0183A35D', 'Value': str(3440 / 1440),
     })
     ET.indent(xml)
-    ET.ElementTree(xml).write(patches / 'marwanos-ultrawide.xml', encoding='unicode', xml_declaration=True)
+    ET.ElementTree(xml).write(patches / 'pc1-ultrawide.xml', encoding='unicode', xml_declaration=True)
     native_launch = ROOT / 'launch-bbport'
     native_launch.write_text(
         '#!/usr/bin/env bash\nset -euo pipefail\n'

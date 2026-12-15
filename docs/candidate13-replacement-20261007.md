@@ -8,7 +8,7 @@ controller fixes, plus the startup correction discovered while testing
 [candidate12](candidate12-replacement-20261007.md). Exact source:
 `a38dce115dac453db2ffe35a38782492e02c7f60`, branch
 `codex/automatic-game-metadata`.
-[Build run 37661837411](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37661837411)
+[Build run 37661837411](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37661837411)
 publishes only `candidate13-xorg-boot-20261007`; `latest` is unchanged.
 
 ## Boot corrections

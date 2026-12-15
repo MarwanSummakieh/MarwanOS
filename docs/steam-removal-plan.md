@@ -20,11 +20,11 @@ working-out, not the decision.
 
 Steam has been removed from this image before. On 2026-08-13 the owner said
 "without steam I do not want to install steam anymore" and the flatpak came out
-of [`shipped-apps`](../os/files/usr/lib/marwanos/shipped-apps) — the headstone
+of [`shipped-apps`](../os/files/usr/lib/pc1/shipped-apps) — the headstone
 is still in that file. Steam then came *back* the same day, as an RPM in the
 image, under ADR 0011.
 
-What is different this time is [`winrun`](../os/files/usr/lib/marwanos/winrun)
+What is different this time is [`winrun`](../os/files/usr/lib/pc1/winrun)
 and the umu-launcher RPM that landed with it (the Containerfile's `UMU_VERSION`
 block, and the install at ~line 623). The first removal left the machine with
 no way to run a Windows game at all, which is why Steam came back. That hole is
@@ -162,7 +162,7 @@ game still launches (M1's test, re-run).
 
 - [ ] `appscan`: remove the `.acf` reading, `steam_art()`, the store-art seam and
       the stores-screen question; the Windows index and desktop-entry walk stay
-- [ ] Retire `/run/marwanos/gameart.tsv` if store art was its only producer —
+- [ ] Retire `/run/pc1/gameart.tsv` if store art was its only producer —
       **verify before deleting**
 - [ ] Shell pass over the 165 `steam` references across 10 files.
       `system_status.gd` (22) and `settings_screen.gd` (9) are the substantial
@@ -215,23 +215,23 @@ answered either way.
 2. **Emulation** — is it in the library after this, or still later? It is the
    obvious way the library gets big again without Steam, and `winrun`'s slug
    model would extend to it, but nothing in the tree commits to it.
-3. **Does `marwanos-storeart` have a job left?** Its Flathub icon prefetch may
+3. **Does `pc1-storeart` have a job left?** Its Flathub icon prefetch may
    outlive its Steam CDN half. M3 says verify; this is where the answer goes.
 4. **`phase-1-plan.md` has drifted.** It still lists umu as a Phase 2 non-goal
    and describes a Rust `marwand` that does not exist — `appscan` and TSVs do
    that job today. Out of scope here, but it should not be read as current.
-5. **What is the browser *for*, once Steam is gone?** `mowser.h`'s own crash
+5. **What is the browser *for*, once Steam is gone?** `browser_engine.h`'s own crash
    story is *"the shell died the first time somebody pressed Buy"* — and that
    Buy button is the Steam store checkout, the use case ADR 0010 was built
    around. Removing Steam removes the browser's headline justification. Real
    uses remain (GOG and itch purchases, documents from the Files screen, the
-   open web), but ADR 0013 has to restate the case or mowser becomes unowned
+   open web), but ADR 0013 has to restate the case or browser-engine becomes unowned
    work. Note also that `main` has **no browser at all** today: `shipped-apps`
-   dropped the Chromium flatpak on the rationale that mowser replaces it, and
-   mowser never merged — it exists only on `no-steam-installer` and some
+   dropped the Chromium flatpak on the rationale that browser-engine replaces it, and
+   browser-engine never merged — it exists only on `no-steam-installer` and some
    `claude/*` branches.
 6. **Which shell survives?** Larger than this plan and filed separately in
    [`shell-fork-plan.md`](shell-fork-plan.md): keep the Godot shell and finish
-   mowser, or adopt PC1's Electron shell and delete mowser. It is independent of
+   browser-engine, or adopt PC1's Electron shell and delete browser-engine. It is independent of
    the Steam decision — you face it either way — but it lands in the same ADR
    window, and if Electron wins then question 5 answers itself.

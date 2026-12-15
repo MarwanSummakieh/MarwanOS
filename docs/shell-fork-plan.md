@@ -1,8 +1,8 @@
-# Which shell survives — Godot + mowser, or Electron
+# Which shell survives — Godot + browser-engine, or Electron
 
-> **Goal:** Decide whether MarwanOS keeps its Godot shell and finishes mowser, or
+> **Goal:** Decide whether PC1 keeps its Godot shell and finishes browser-engine, or
 > adopts the Electron shell and apps already written for the PC1 project and
-> deletes mowser. Both work. This document exists so the choice is made on a
+> deletes browser-engine. Both work. This document exists so the choice is made on a
 > measurement rather than on momentum.
 
 **Status:** proposed, undecided. Written 2026-08-26.
@@ -24,7 +24,7 @@ sub-bullet of something else.
 |---|---|---|
 | **Godot shell** (this repo, `main`) | **11,018** across 45 `.gd`/`.tscn` files | rail, cards, settings, setup, power, services, window profiles, kiosk — wired into the bootc image, the gamescope session, `appscan` and `winrun` |
 | **Electron shell + apps** (PC1 repo, `console/`) | **29,341** JS/CSS/HTML | home/library, Files, 11-pane Settings, browser with tuned spatial navigation, OSK |
-| **mowser** (this repo, `no-steam-installer` branch only) | ~1,400 C++ + 445 GDScript | CEF linked into the shell, offscreen-rendered to a texture. **Not on `main`.** |
+| **browser-engine** (this repo, `no-steam-installer` branch only) | ~1,400 C++ + 445 GDScript | CEF linked into the shell, offscreen-rendered to a texture. **Not on `main`.** |
 
 The Godot shell is smaller but is *integrated*: it is the thing the image
 currently boots. The Electron shell is larger and covers more surface, but has
@@ -42,8 +42,8 @@ the other one then went and solved:**
 
 - PC1's fork 1 rejected Godot as *"best-in-class for 1:1 motion/animation, native
   pad input"* but with no clean non-Microsoft browser embed — `gdcef` was the
-  only route. MarwanOS chose Godot and wrote **mowser**, which is that embed.
-- MarwanOS never considered Electron, because the browser problem looked like it
+  only route. PC1 chose Godot and wrote **browser-engine**, which is that embed.
+- PC1 never considered Electron, because the browser problem looked like it
   needed solving *inside* Godot. PC1 chose Electron precisely to make the browser
   stop being a separate problem.
 
@@ -51,14 +51,14 @@ So this is a genuine fork with two working answers, not a mistake to correct.
 
 ## What Electron buys
 
-**It deletes mowser, and mowser's permanent cost with it.**
+**It deletes browser-engine, and browser-engine's permanent cost with it.**
 
-mowser exists because the owner asked for *"my own custom made chromium that is
+browser-engine exists because the owner asked for *"my own custom made chromium that is
 only the engine inside my launcher."* Electron is that same sentence, with the
 engine already drawing the shell — no GDExtension, no CEF helper process, no
-offscreen render to texture, no `mowser-helper` binary.
+offscreen render to texture, no `browser-engine-helper` binary.
 
-And `mowser.h` states its own price plainly: a fatal CEF initialisation calls
+And `browser_engine.h` states its own price plainly: a fatal CEF initialisation calls
 `abort()`, which is not catchable, so a browser failure **kills the shell** —
 a black television, the one failure this project is organised against. It has
 happened once already (2026-08-11, `.pak` files under a `resources/`
@@ -75,7 +75,7 @@ as a port.
 - **11,018 lines of Godot shell**, and ADR 0006 with them.
 - **Motion fidelity.** The brief is a PS5 console UI. Godot is a game engine and
   is better at 1:1 animation than a DOM. PC1's own fork sheet says so.
-- **A second Chromium in the image** — though if mowser lands this repo ships
+- **A second Chromium in the image** — though if browser-engine lands this repo ships
   CEF anyway, so it is closer to a wash than it first looks.
 
 ## The four things people trip on, and where this repo actually stands
@@ -84,7 +84,7 @@ None of these are blockers. They are listed so nobody re-discovers them.
 
 | Concern | Standing |
 |---|---|
-| **`chrome-sandbox` needs SUID root** | Already a solved pattern here. The Containerfile does exactly this class of build-time fix for mowser's `chrome-sandbox` and gamescope's `CAP_SYS_NICE`, because `/usr` is composefs and read-only at runtime. |
+| **`chrome-sandbox` needs SUID root** | Already a solved pattern here. The Containerfile does exactly this class of build-time fix for browser-engine's `chrome-sandbox` and gamescope's `CAP_SYS_NICE`, because `/usr` is composefs and read-only at runtime. |
 | **Gamepad input is weaker in Electron** than Godot's native input | PC1 already does not rely on the web Gamepad API — `PC1Host.exe` reads the pad and feeds events over stdio. On Linux the host reads evdev and does the same, and `hid-playstation` makes that easier than the Windows path was. |
 | **The gamescope `STEAM_GAME=769` main-application slot** | No difference. Electron claims it exactly as Godot would. |
 | **NVIDIA + Wayland + Chromium** GPU and video-decode flags | Real and fiddly, but this project has already fought this driver harder than most (see `flicker-nvidia-610.md`). |
@@ -125,7 +125,7 @@ registry discovery, which the spike simply does not exercise.
 - [ ] Lay it into a throwaway image layer alongside the existing Godot shell — do
       **not** replace the session's shell yet
 - [ ] Set the `chrome-sandbox` SUID bit at build time, the same way the
-      Containerfile already does for mowser. **The sandbox stays on**; measuring
+      Containerfile already does for browser-engine. **The sandbox stays on**; measuring
       with `--no-sandbox` measures a configuration that will never ship
 - [ ] A boot-time switch selects which shell the session starts, so both are
       measured on one machine in one sitting
@@ -146,8 +146,8 @@ same boot, alternating:
 
 | Result | Decision |
 |---|---|
-| Electron clears 15 s **with margin** | Adopt Electron. Delete mowser. Supersede ADR 0006. |
-| Electron lands **near or over** the gate | Godot stays. Land mowser on `main` and port `guest-preload.js` into it. |
+| Electron clears 15 s **with margin** | Adopt Electron. Delete browser-engine. Supersede ADR 0006. |
+| Electron lands **near or over** the gate | Godot stays. Land browser-engine on `main` and port `guest-preload.js` into it. |
 | Electron clears it, but only with the sandbox off | Godot stays. That configuration is not shippable. |
 
 ### What this spike does **not** settle
@@ -174,19 +174,19 @@ occlusion checked only on the winning candidate, because `elementFromPoint`
 forces layout and 1,300 candidates would blow the frame budget.
 
 **That file is page-context JavaScript. It does not know or care whether the
-embedder is Electron or CEF.** It is the hard, already-tuned work, and mowser
+embedder is Electron or CEF.** It is the hard, already-tuned work, and browser-engine
 does not have it.
 
 - **Under Electron** it comes across as-is.
-- **Under Godot + mowser** it ports, but needs a `CefRenderProcessHandler` to
-  inject it — and `mowser/src/subprocess.cpp` is 30 lines whose entire body is
+- **Under Godot + browser-engine** it ports, but needs a `CefRenderProcessHandler` to
+  inject it — and `browser-engine/src/subprocess.cpp` is 30 lines whose entire body is
   `CefExecuteProcess`. Standard CEF, but new code in a file that currently does
   nothing else.
 
 Also portable under either: PC1's pad control-scheme table
 (`console/apps/browser/README.md`) is a finished spec, and `dev/probe.js` (417
 lines, scripted runs against real pages writing screenshots and a log) is a test
-discipline neither shell has an equivalent of — and which mowser needs more than
+discipline neither shell has an equivalent of — and which browser-engine needs more than
 Electron does, for the `abort()` reason above.
 
 ## Risks
@@ -207,7 +207,7 @@ Electron does, for the `abort()` reason above.
 2. **If Electron wins, what happens to the Godot shell's integration work** —
    window profiles, the kiosk seam, the session wiring? Some is shell-agnostic
    and some is not, and nobody has drawn that line.
-3. **If Godot wins, does mowser land on `main` before or after the Steam
+3. **If Godot wins, does browser-engine land on `main` before or after the Steam
    removal?** `main` currently has no browser at all: `shipped-apps` removed the
-   Chromium flatpak on the rationale that mowser replaces it, and mowser never
+   Chromium flatpak on the rationale that browser-engine replaces it, and browser-engine never
    merged.

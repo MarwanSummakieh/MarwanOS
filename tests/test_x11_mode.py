@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-PATH = Path(__file__).resolve().parents[1] / "os/files/usr/lib/marwanos/display/x11-mode"
+PATH = Path(__file__).resolve().parents[1] / "os/files/usr/lib/pc1/display/x11-mode"
 SPEC = importlib.util.spec_from_loader("x11_mode", importlib.machinery.SourceFileLoader("x11_mode", str(PATH)))
 mode = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(mode)

@@ -7,7 +7,7 @@ The owner requested a replacement image incorporating the current NVIDIA
 display and controller repairs, followed by full reboot and fresh-installation
 verification. The source is `89b2f099c670bcd6d387d5be0624634117a97eb2`, from
 `codex/automatic-game-metadata`. The build is
-[GitHub Actions run 37654016101](https://github.com/MarwanSummakieh/MarwanOS/actions/runs/37654016101),
+[GitHub Actions run 37654016101](https://github.com/MarwanSummakieh/pc1-os/actions/runs/37654016101),
 publishing candidate tag `candidate12-xorg-controller-20261007`.
 
 ## Included changes

@@ -19,15 +19,15 @@ answer to "did it work" is the state file changing.
 
 | Path | Owner | Mode | Direction |
 |---|---|---|---|
-| `/run/marwanos/steam/request` | `player:player` dir `0700`, file `0600` | shell writes, root consumes by `rename(2)` |
-| `/run/marwanos/steam.queue` | `root:root` | `0600` | `steamd` appends, `steamdl` drains |
-| `/run/marwanos/steam.state` | `root:root` | `0644` | root writes, shell polls |
-| `/run/marwanos/steam.downloads.json` | `root:root` | `0644` | root writes, shell polls |
-| `/var/marwanos/steam/{account,library,signin}.json` | `root:root` | `0644` | root writes, shell reads |
-| `/var/marwanos/steam/qr.png` | `root:root` | `0644` | root writes, shell reads |
-| `/var/marwanos/steam/art/` | `root:root` | `0644` files | root writes, shell reads |
-| `/var/marwanos/secrets/` | `root:root` | `0700`, files `0600` | root only, never the shell |
-| `/var/marwanos/steam/staging/` | `root:root` | `0700` | root builds temp files here |
+| `/run/pc1/steam/request` | `player:player` dir `0700`, file `0600` | shell writes, root consumes by `rename(2)` |
+| `/run/pc1/steam.queue` | `root:root` | `0600` | `steamd` appends, `steamdl` drains |
+| `/run/pc1/steam.state` | `root:root` | `0644` | root writes, shell polls |
+| `/run/pc1/steam.downloads.json` | `root:root` | `0644` | root writes, shell polls |
+| `/var/pc1/steam/{account,library,signin}.json` | `root:root` | `0644` | root writes, shell reads |
+| `/var/pc1/steam/qr.png` | `root:root` | `0644` | root writes, shell reads |
+| `/var/pc1/steam/art/` | `root:root` | `0644` files | root writes, shell reads |
+| `/var/pc1/secrets/` | `root:root` | `0700`, files `0600` | root only, never the shell |
+| `/var/pc1/steam/staging/` | `root:root` | `0700` | root builds temp files here |
 | `/var/home/player/Games/SteamLibrary/steamapps/` | `player:player` | `0755` | the download destination |
 
 Durable answers live under `/var` so a machine that has been online once still
@@ -36,11 +36,11 @@ this boot.
 
 **The queue is a sibling of the request directory, not a file inside it, and
 that placement is a security property rather than a preference.**
-`/run/marwanos/steam` is player-owned `0700` so the shell can create `request`
+`/run/pc1/steam` is player-owned `0700` so the shell can create `request`
 in it — which means the session user may unlink any name in that directory and
 put a symlink there instead. A root process appending to a name inside it is a
 write-anywhere primitive. The queue therefore lives in root-owned
-`/run/marwanos`, beside `steam.state`, where both ends of it really are root.
+`/run/pc1`, beside `steam.state`, where both ends of it really are root.
 
 ## Requests
 
@@ -63,7 +63,7 @@ unprivileged half telling root whose data to fetch.
 
 ## The state file
 
-`/run/marwanos/steam.state`, one line, `<word>TAB<detail>`.
+`/run/pc1/steam.state`, one line, `<word>TAB<detail>`.
 
 | Word | Meaning |
 |---|---|
@@ -116,7 +116,7 @@ that is what tells the shell a rotated QR is worth re-reading.
 
 ## Artwork
 
-Written into `/var/marwanos/steam/art/`, skip-if-exists,
+Written into `/var/pc1/steam/art/`, skip-if-exists,
 temp-then-rename, explicit `chmod 0644` (the reader is a different uid, so the
 umask must not be trusted).
 
@@ -129,7 +129,7 @@ umask must not be trusted).
 here and fetched for every game until an audit asked which surface drew it, and
 the answer was none. It cost one request per game inside a budget of 24 games
 per refresh, for a file that reached no screen. The capsule is the shelf tile
-and the hero is the rail's card art (via `marwanos-appscan`'s fallback chain) —
+and the hero is the rail's card art (via `pc1-appscan`'s fallback chain) —
 **having a named reader is the test a third asset has to pass** before it earns
 a request here.
 
@@ -184,14 +184,14 @@ and answers `library` with `failed / scan needed`; the `signin` verb detects
 that state and runs the second phase alone, so the repair is one scan, never
 two.
 
-Tokens are stored `0600` under `/var/marwanos/secrets/`, written under
+Tokens are stored `0600` under `/var/pc1/secrets/`, written under
 `umask 077` rather than chmod-after-write, one file per account, newest mtime
 wins. They never appear in a log, a state file, an argv, or any path the session
 uid can read.
 
 ## Downloads
 
-`DepotDownloader` at **`/usr/lib/marwanos/steam/DepotDownloader`**, and that
+`DepotDownloader` at **`/usr/lib/pc1/steam/DepotDownloader`**, and that
 path is frozen. Its credential cache lives in .NET isolated storage under a
 directory named from a hash of the executable's own absolute path, so moving the
 binary orphans every stored token in silence.
@@ -257,7 +257,7 @@ required and started, `1048576` downloading.
 ### While a download is running
 
 The same `appmanifest` carries `StateFlags` without bit 4 plus `BytesDownloaded`
-and `BytesToDownload`. `marwanos-appscan` already turns exactly those into a
+and `BytesToDownload`. `pc1-appscan` already turns exactly those into a
 rail card that says how far along a download is, so writing them is what makes a
 download this repo is performing show a live percentage on the rail with no
 second code path. Rewrite the manifest as progress advances.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare a hidden, pinned shadPS4 runtime; optionally register Bloodborne.
 
-Run as root on the MarwanOS bench. The game is supplied separately:
+Run as root on the PC1 bench. The game is supplied separately:
     python3 prepare-bloodborne-bench.py --game /path/to/CUSAxxxxx
 Without --game, no home card is created. No game or PS4 firmware is downloaded.
 """
@@ -20,7 +20,7 @@ import zipfile
 VERSION = "0.19.0"
 SHA256 = "a6e3b83fd6c9ea7b29c37e77e1aa687802d4ecd98c2ea794ca9e1d97b24a0cf9"
 URL = f"https://github.com/shadps4-emu/shadPS4/releases/download/v.{VERSION}/shadps4-linux-sdl-{VERSION}.zip"
-ROOT = Path("/var/home/player/.local/share/marwanos/bloodborne")
+ROOT = Path("/var/home/player/.local/share/pc1/bloodborne")
 DESKTOP = Path("/var/home/player/.local/share/applications/bloodborne.desktop")
 
 
@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--game", type=Path)
     args = parser.parse_args()
     if os.geteuid() != 0:
-        parser.error("run as root on the MarwanOS bench")
+        parser.error("run as root on the PC1 bench")
     game = args.game.resolve() if args.game else None
     if game:
         if not (game / "eboot.bin").is_file() or not (game / "sce_sys/param.sfo").is_file():
