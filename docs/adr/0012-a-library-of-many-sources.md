@@ -37,7 +37,7 @@ Measured on `main` at 0cf2245, before this ADR's deletion:
   **twice**: once in GDScript (`catalogue.gd`, `gamemeta.gd`, `gameart.gd`,
   `installed.gd`) and once in Python under `game-launcher/`, with its own
   database, metadata provider and installer.
-- [`marwanos-session`](../../os/files/usr/lib/marwanos/session/marwanos-session)
+- [`marwanos-session`](../../os/files/usr/lib/pc1/session/pc1-session)
   was 1,979 lines, **1,350 of them comments**.
 
 A desktop environment in console clothing. The thing the owner asked for was a

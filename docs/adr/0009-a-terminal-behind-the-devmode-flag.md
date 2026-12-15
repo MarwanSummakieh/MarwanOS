@@ -15,12 +15,12 @@ The tree says four times that there isn't one, and each of those sentences is
 load-bearing rather than decorative:
 
 - [`README.md`](../../README.md) — "no desktop, no login screen, no terminal".
-- [`appctl`](../../os/files/usr/lib/marwanos/appctl) — the whole seam exists
+- [`appctl`](../../os/files/usr/lib/pc1/appctl) — the whole seam exists
   because removing a flatpak "meant a terminal, and this appliance has no
   terminal".
 - [`settings_screen.gd`](../../shell/src/settings_screen.gd) — the Address row
   exists because "a box with no terminal has to be able to say its own address".
-- [`marwanos-session`](../../os/files/usr/lib/marwanos/session/marwanos-session)
+- [`marwanos-session`](../../os/files/usr/lib/pc1/session/pc1-session)
   and the journald drop-in — persistent logs were pulled forward into M0
   precisely because "on a machine whose entire premise is no visible text and no
   terminal, volatile logs are the only way any failure before login is knowable".
@@ -40,7 +40,7 @@ The record on that is not hypothetical.
 - 2026-08-08: the bench became unreachable over SSH and took its journal with it
   on shutdown, which is why journald persistence moved to M0.
 - 2026-08-10: the sshd lockout that
-  [`flightrec`](../../os/files/usr/lib/marwanos/flightrec) was written for — the
+  [`flightrec`](../../os/files/usr/lib/pc1/flightrec) was written for — the
   post-mortem is now written into `~player/Downloads` so the *Files screen* can
   show it, because the journal could not be reached.
 - The Wi-Fi screen's fifth-amendment exception, and the Display row, both exist
@@ -62,12 +62,12 @@ Four pieces, and the gate is checked on both sides of the privilege boundary:
 
 1. **`xterm`** in the image, plus `dejavu-sans-mono-fonts` (named, so
    fontconfig cannot silently substitute a proportional face) and `sudo`.
-2. **[`/usr/lib/marwanos/terminal`](../../os/files/usr/lib/marwanos/terminal)** —
+2. **[`/usr/lib/marwanos/terminal`](../../os/files/usr/lib/pc1/terminal)** —
    the wrapper. Refuses without the flag, then execs xterm with the shell's
    palette, a 64px internal border for overscan, and `-e /bin/bash --login`
    (the player account's login shell is `nologin`, so an xterm without that
    flag opens and exits instantly).
-3. **[`marwanos-devmode-sudo.service`](../../os/files/usr/lib/systemd/system/marwanos-devmode-sudo.service)**
+3. **[`marwanos-devmode-sudo.service`](../../os/files/usr/lib/systemd/system/pc1-devmode-sudo.service)**
    — copies the sudoers rule from `/usr/lib` into `/etc/sudoers.d` on every boot
    where the flag exists, and deletes it on every boot where it does not.
 4. **The shell** — `Catalogue.terminal_entry()`, a `Terminal` row built only when
