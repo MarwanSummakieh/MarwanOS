@@ -1,6 +1,6 @@
 # ADR 0002 — NVIDIA baseline is Turing+, and the base image changes accordingly
 
-**Status:** Accepted
+**Status:** Accepted; base image superseded by [ADR 0014](0014-yocto-replaces-fedora.md)
 **Date:** 2026-08-02
 **Supersedes:** the base-image half of D1 in [phase-0-plan.md](../phase-0-plan.md)
 

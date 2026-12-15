@@ -1,5 +1,8 @@
 # PC1 / MarwanOS roadmap
 
+The Fedora image this backlog was written against is gone; see [ADR 0014](adr/0014-yocto-replaces-fedora.md).
+Image, installer and update entries below refer to it.
+
 Updated 2026-10-10 for release-candidate consolidation. This is the current backlog;
 older phase plans and ADRs remain historical context where they disagree.
 Steam embedding implemented and remotely tested on the PC1 bench on 2026-10-09.

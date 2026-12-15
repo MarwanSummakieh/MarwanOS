@@ -84,7 +84,7 @@ def snapshot():
     if os.geteuid() == 0:
         user = ["runuser", "-u", "player", "--", *user]
     units = {}
-    for unit in ("greetd", "marwanos-windows", "marwanos-update"):
+    for unit in ("greetd", "marwanos-windows"):
         code, value, error = command(["systemctl", "is-active", unit + ".service"])
         units[unit] = value if not error else value or error
     for unit in ("audio", "metadata", "achievements", "bluetooth", "notifications"):

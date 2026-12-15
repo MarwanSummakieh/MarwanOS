@@ -63,8 +63,6 @@
         "scripts/install-browser-scroll-bench.sh": "c780792df1c300b484e844170bfed7993ebfda36",
         "scripts/install-keyboard-bench.sh": "6df425a5d55797b3516a7dc03583f67918ead33e",
         "scripts/install-tools-bench.sh": "1056c189f3609c14396bbc97351a680d779c3306",
-        "scripts/run-shell-wsl.sh": "936fc33381e26bfb641f13173f507ab77d1495cc",
-        "scripts/xvfb-shell-verify.sh": "27d24a06af7b04bd2984f6e5554d93029c2bc3c9",
         "shell/.gitattributes": "1d56927f7bee10df1a6b9319b63f9f3ef8c66c5d",
         "shell/.gitignore": "9ced021ffa0ea90fd4af0a4fbfa80254d3678936",
         "shell/README.md": "2b0f94dcfa4e3d576ac5f6302393d94459fd7802",
