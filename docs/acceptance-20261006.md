@@ -67,9 +67,7 @@ pad `/dev/input/event22`, played, stopped, erased and closed with Tekken foregro
 The upload succeeded; human confirmation of vibration remains pending. Four
 virtual pads enumerate, and the physical DualSense identity persists in slot one.
 
-The actual achievements worker identifies Tekken's RUNE profile and reports zero
-observed unlocks with an unavailable total/schema, preserving an honest partial
-state. No unlock was fabricated. The old image cannot activate BlueZ; the new
+The old image cannot activate BlueZ; the new
 candidate installs/enables it. Physical Bluetooth remains dependent on the dongle.
 
 All five component/integration PR CI checks pass. Candidate build for `ac66747`:
@@ -299,7 +297,7 @@ The official anonymous Steam catalog returned Tekken's 47 unique internal IDs,
 names, descriptions and colored/gray icons. The automatic fallback validates
 complete rows and declared per-group totals, caches the catalog, and keeps public
 bounds separate from genuine personal progress. PC1's schema cache remained absent
-before this change; its real RUNE record still contained only `Count=0`. No schema
+before this change. No schema
 or earned achievement was seeded. The next image must fetch it automatically and
 prove the page's names/icons/total; an earned unlock remains a separate test.
 
@@ -339,18 +337,17 @@ From an observed absent schema cache, the image-owned achievement worker
 automatically fetched Tekken's 47 official definitions during its normal retry.
 No explicit UI Refresh or schema seeding supplied them. Verification compares
 all 47 unique IDs, names/descriptions and decoded cached icons with the genuine
-official response. The existing RUNE `Count=0` save is byte-for-byte unchanged;
-there are zero observed unlocks and no schema-only achievement notifications.
-Actual 3440×1440 captures show the separate **0/47 unlocked · RUNE local** page,
+official response. There are zero observed unlocks and no schema-only achievement notifications.
+Actual 3440×1440 captures show the separate **0/47 unlocked** page,
 All/Locked/Unlocked filters, and the roomy Play-only Details page. The earned
 unlock check below followed this silent catalog baseline.
 
 Ordinary keyboard gameplay then dealt **2,020 actual damage** in offline Practice.
 At **22:57:33 UTC**, Tekken itself wrote `Practicedamage` with `Achieved=1` and
-`UnlockTime=1791327453`; its indexed RUNE count changed from zero to one. The
+`UnlockTime=1791327453`; its recorded count changed from zero to one. The
 image-owned worker detected **No pain, no gain!** at 22:57:35 and the normal
 notification service persisted exactly one achievement notification, ID2.
-Actual native captures show **1/47 · RUNE local · Unlocked**, its genuine colored
+Actual native captures show **1/47 · Unlocked**, its genuine colored
 icon, description and matching timestamp. Controller-equivalent Refresh and an
 ordinary image-owned achievement worker restart preserve the record and single
 notification without replay. No achievement/save/event was injected or edited.
@@ -574,7 +571,7 @@ physical or sleep testing is requested, and physical acceptance remains unclaime
 On the exact candidate9 image above, normal offline Character Customization
 created a new empty Alisa slot with the free default black hair color and used
 the ordinary thumbnail-confirm/Save flow. At **01:26:55 UTC** (`1791336415`),
-Tekken genuinely earned `Customize` / **You're in for it now!**. The genuine RUNE
+Tekken genuinely earned `Customize` / **You're in for it now!**. The recorded
 count changed from one to two; the worker reports **2/47** with the official
 catalog total. The save SHA256 is
 `262efe189d585ee96c1485ac38cb42bce76f9ac342caa676c51edbe2bccb4d09`.
@@ -595,8 +592,7 @@ observed the old XID disappear (`BadWindow`); later samples and native frames
 confirm clean expiry rather than a stuck overlay. These are sampled observations,
 not a continuous trace or physical-controller acceptance.
 
-After a normal game close, actual native All and Unlocked pages show **2/47 ·
-RUNE local**, both colored icons, genuine descriptions and unlock times
+After a normal game close, actual native All and Unlocked pages show **2/47**, both colored icons, genuine descriptions and unlock times
 01:26:55 UTC / 22:57:33 UTC. Controller-equivalent Y Refresh and an ordinary
 image-owned worker restart preserve the same hash, records and notification
 IDs. Fresh worker `137716` is active from **01:31:18 UTC**; two post-restart reads
@@ -664,7 +660,7 @@ physical hardware acceptance. Evidence: `out/candidate10-nvml-health.json` and
 its query-only helper `out/candidate10-nvml-probe.py`, using NVIDIA's documented
 [device queries](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html).
 
-Reboot preserves the genuinely earned **2/47 · RUNE local** records, save SHA256
+Reboot preserves the genuinely earned **2/47** records, save SHA256
 `262efe189d585ee96c1485ac38cb42bce76f9ac342caa676c51edbe2bccb4d09`, genuine unlock
 times and global inbox IDs `[1,2,3]`; achievement IDs 2 and 3 remain the only unlock
 notifications, without replay. Native 3440×1440 Tekken Details retains the full

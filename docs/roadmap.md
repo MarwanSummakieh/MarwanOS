@@ -78,8 +78,6 @@ claims above.
 - [x] Implement missing provider/download/cache or presentation behavior discovered
       by this check, and extend the same flow to games from other sources.
 
-The 2026-10-06 [completion record](fitgirl-controller-bench-20261005.md) reports
-successful installation, verification of all 533 files and library registration.
 Image-owned reboots and an isolated offline worker preserve the metadata/artwork.
 The older inspected `appscan` helper discovered local icons and cached Steam art;
 the new metadata worker now provides the automatic provider/download pipeline.
@@ -133,6 +131,10 @@ readable passive toast over Tekken with keyboard input/focus preserved, expiry,
 the native 2/47 page and no notification replay after Refresh/worker restart.
 See [achievement evidence](achievements.md). This completes the achievements
 task without claiming unsupported providers or physical-controller testing.
+
+These October checks read a game's local save. That provider has since been
+removed: achievements now come from Steam profiles only, and a new unlock from a
+Steam profile still needs checking on the console.
 
 Steam exposes player achievements and game schemas through its documented
 [ISteamUserStats Web API](https://partner.steamgames.com/doc/webapi/ISteamUserStats).
